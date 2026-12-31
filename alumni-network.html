@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notice | KOJOBS UIUC</title>
+
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+
+<body>
+
+  <!-- MEMBER-ONLY LOCK OVERLAY -->
+  <div class="alumni-lock-overlay" id="alumniLockOverlay">
+    <div class="lock-box">
+      <div class="lock-icon">🔒</div>
+      <h2 class="lock-title">코잡스 멤버 전용 페이지입니다</h2>
+      <p class="lock-sub">여기부터는 코잡스 멤버 전용 접근이 가능합니다.<br />비밀번호를 입력해주세요.</p>
+
+      <form id="lockForm" autocomplete="off">
+        <input type="password" id="lockPasswordInput" class="lock-input" placeholder="비밀번호 입력" />
+        <button type="submit" class="lock-submit-btn">입장하기</button>
+      </form>
+
+      <p class="lock-error" id="lockError">비밀번호가 올바르지 않아요. 다시 시도해주세요.</p>
+      <p class="lock-hint">비밀번호를 모르신다면 코잡스 단톡방 또는 <a href="mailto:kojobsillinois@gmail.com">kojobsillinois@gmail.com</a>으로 문의해주세요.</p>
+    </div>
+  </div>
+
+  <main class="site-container notice-page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <a href="index.html" class="logo-wrap">
+        <img src="images/kojobs_logo.png" alt="KOJOBS Logo" />
+        <h1>KOJOBS UIUC</h1>
+      </a>
+
+      <nav class="nav">
+
+        <a href="index.html">Home</a>
+
+        <div class="nav-dropdown">
+          <a href="about.html" class="nav-main-link">About</a>
+
+          <div class="dropdown-menu">
+            <a href="about.html">About KOJOBS</a>
+            <a href="career-roadmap.html">Career Roadmap</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <a href="notice.html" class="nav-main-link">Notice</a>
+
+          <div class="dropdown-menu">
+            <a href="notice.html">Events</a>
+            <a href="job-posting.html">Job Posting</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <a href="team.html" class="nav-main-link">Team</a>
+
+          <div class="dropdown-menu">
+            <a href="team.html">Executive Board</a>
+            <a href="alumni-network.html">Alumni Network</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <a href="contact.html" class="nav-main-link">Contact</a>
+
+          <div class="dropdown-menu">
+            <a href="contact.html">Contact</a>
+            <a href="partnership.html">Partnership</a>
+          </div>
+        </div>
+
+        <a href="#"
+          class="apply-btn"
+          onclick="openApplicationClosedPopup(event)">
+          Apply Now
+        </a>
+      </nav>
+    </header>
+
+    <!-- PAGE INTRO -->
+    <section class="fade-up" style="padding: 60px 58px 0 58px; text-align:center;">
+      <h1 style="font-size:44px; font-weight:900; color:var(--navy); margin-bottom:14px;">Alumni Network</h1>
+      <p style="font-size:18px; color:#4a4a4a; font-weight:600;">KOJOBS 선배들의 커리어를 확인하고, 직접 커피챗을 요청해보세요.</p>
+    </section>
+
+    <!-- SEARCH + FILTERS -->
+    <section class="alumni-toolbar fade-up">
+
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="alumniSearch" placeholder="이름, 기업명, 직무 키워드로 검색해보세요" />
+      </div>
+
+      <div class="alumni-filters">
+
+        <div class="filter-group">
+          <button class="filter-tab-btn active" data-filter-type="field" data-value="all" data-toggle-group>분야 ▾</button>
+          <div class="filter-dropdown-menu">
+            <button data-filter-type="field" data-value="all" class="active">전체</button>
+            <button data-filter-type="field" data-value="consulting">컨설팅</button>
+            <button data-filter-type="field" data-value="accounting">회계</button>
+            <button data-filter-type="field" data-value="finance">금융 / IB</button>
+            <button data-filter-type="field" data-value="tech">IT / Tech</button>
+            <button data-filter-type="field" data-value="engineering">엔지니어링</button>
+            <button data-filter-type="field" data-value="law">로펌 / 법률</button>
+            <button data-filter-type="field" data-value="marketing">마케팅 / 영업</button>
+            <button data-filter-type="field" data-value="strategy">경영전략</button>
+            <button data-filter-type="field" data-value="other">기타</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <button class="filter-tab-btn" data-toggle-group>기업유형 ▾</button>
+          <div class="filter-dropdown-menu">
+            <button data-filter-type="type" data-value="all" class="active">전체</button>
+            <button data-filter-type="type" data-value="bigfour">Big 4</button>
+            <button data-filter-type="type" data-value="ib">IB / 증권 / 자산운용</button>
+            <button data-filter-type="type" data-value="consulting">컨설팅펌</button>
+            <button data-filter-type="type" data-value="tech">Tech</button>
+            <button data-filter-type="type" data-value="law">로펌</button>
+            <button data-filter-type="type" data-value="corporate">대기업 / 일반기업</button>
+            <button data-filter-type="type" data-value="startup">스타트업</button>
+            <button data-filter-type="type" data-value="academia">대학원 / 학계</button>
+            <button data-filter-type="type" data-value="other">기타</button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- RESULTS COUNT -->
+    <p class="alumni-results-count" id="alumniResultsCount">전체 39명의 알럼을 확인해보세요.</p>
+
+    <!-- ALUMNI GRID -->
+    <section class="roadmap-section fade-up" style="padding-top: 0;">
+      <div class="alumni-grid" id="alumniGrid">
+        <!-- alumni cards rendered by JS -->
+      </div>
+      <p class="alumni-empty-state" id="alumniEmptyState">검색 조건에 맞는 알럼이 없어요. 다른 키워드로 검색해보세요.</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer fade-up">
+      <h3>University of Illinois at Urbana-Champaign</h3>
+      <h3>Korean Career Community KOJOBS</h3>
+      <h3>Contact: kojobsillinois@gmail.com</h3>
+    </footer>
+
+  </main>
+
+  <!-- COFFEE CHAT MODAL -->
+  <div class="popup-overlay" id="coffeechatOverlay">
+    <div class="popup-box coffeechat-box">
+      <button class="popup-close" onclick="closeCoffeechatModal()">×</button>
+
+      <h2 id="coffeechatName">이름</h2>
+      <p class="coffeechat-sub" id="coffeechatCompany">기업 / 직무</p>
+
+      <div class="coffeechat-message-box">
+        <p id="coffeechatMessage">메시지 템플릿</p>
+      </div>
+
+      <button class="quick-btn navy-btn" id="coffeechatCopyBtn" onclick="copyCoffeechatMessage()" style="width:100%; margin-bottom:14px;">메시지 복사하기</button>
+
+      <a href="#" id="coffeechatLinkedinBtn" class="popup-apply-btn" target="_blank" rel="noopener noreferrer" style="margin-top:20px;">LinkedIn 프로필</a>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+
+  <script>
+    /* =========================================================
+       MEMBER-ONLY LOCK
+       ⚠️ IMPORTANT: this is a front-end-only "soft lock" meant to
+       stop casual/public visitors from browsing alumni info — it is
+       NOT real security. The password check happens in the browser,
+       so anyone who opens dev tools or "View Page Source" can still
+       see this script and the alumni data below. If real protection
+       is needed later (e.g. someone screenshotting/scraping the
+       list), the data would need to be moved off a public static
+       page to a server that checks the password before sending it.
+
+       To change the password, just edit the line below.
+    ========================================================= */
+
+    const ALUMNI_PASSWORD = "kojobs2026"; // 원하는 비밀번호로 바꿔서 사용하세요
+
+    const lockOverlay = document.getElementById("alumniLockOverlay");
+    const lockForm = document.getElementById("lockForm");
+    const lockPasswordInput = document.getElementById("lockPasswordInput");
+    const lockError = document.getElementById("lockError");
+
+    // stays unlocked for the rest of this browser tab session
+    if (sessionStorage.getItem("kojobs_alumni_unlocked") === "true") {
+      lockOverlay.classList.add("unlocked");
+    }
+
+    lockForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      if (lockPasswordInput.value.trim() === ALUMNI_PASSWORD) {
+        sessionStorage.setItem("kojobs_alumni_unlocked", "true");
+        lockOverlay.classList.add("unlocked");
+        lockError.classList.remove("show");
+      } else {
+        lockError.classList.add("show");
+        lockOverlay.querySelector(".lock-box").classList.remove("shake");
+        // restart shake animation
+        void lockOverlay.querySelector(".lock-box").offsetWidth;
+        lockOverlay.querySelector(".lock-box").classList.add("shake");
+        lockPasswordInput.value = "";
+        lockPasswordInput.focus();
+      }
+    });
+
+    /* =========================================================
+       ALUMNI DATA
+       Source: SP26 링크드인 족보 (Alumni Contact List sheet only —
+       active-member roster rows were excluded)
+    ========================================================= */
+
+    
+const alumniData = [
+  { field: 'engineering', type: 'corporate' },
+  { field: 'engineering', type: 'corporate' },
+  { field: 'consulting', type: 'bigfour' },
+  { field: 'engineering', type: 'corporate' },
+  { field: 'tech', type: 'tech' },
+  { field: 'tech', type: 'tech' },
+  { field: 'engineering', type: 'corporate' },
+  { field: 'finance', type: 'ib' },
+  { field: 'accounting', type: 'bigfour' },
+  { field: 'tech', type: 'startup' },
+  { field: 'marketing', type: 'tech' },
+  { field: 'marketing', type: 'corporate' },
+  { field: 'law', type: 'law' },
+  { field: 'finance', type: 'ib' },
+  { field: 'strategy', type: 'corporate' },
+  { field: 'marketing', type: 'corporate' },
+  { field: 'finance', type: 'ib' },
+  { field: 'finance', type: 'ib' },
+  { field: 'consulting', type: 'bigfour' },
+  { field: 'consulting', type: 'consulting' },
+  { field: 'law', type: 'law' },
+  { field: 'engineering', type: 'corporate' },
+  { field: 'strategy', type: 'corporate' },
+  { field: 'strategy', type: 'corporate' },
+  { field: 'finance', type: 'corporate' },
+  { field: 'other', type: 'corporate' },
+  { field: 'finance', type: 'ib' },
+  { field: 'tech', type: 'tech' },
+  { field: 'tech', type: 'tech' },
+  { field: 'finance', type: 'ib' },
+  { field: 'tech', type: 'corporate' },
+  { field: 'consulting', type: 'consulting' },
+  { field: 'tech', type: 'tech' },
+  { field: 'ib', type: 'ib' },
+  { field: 'ib', type: 'ib' },
+  { field: 'corporate', type: 'corporate' },
+  { field: 'finance', type: 'bigfour' }
+].map((alumni, index) => ({
+  name: `Alumni ${String(index + 1).padStart(2, '0')}`,
+  major: 'Private',
+  company: 'Private',
+  role: 'Private',
+  linkedin: '',
+  kakao: '',
+  field: alumni.field,
+  type: alumni.type
+}));
+
+
+    const fieldLabels = {
+      all: "전체", consulting: "컨설팅", accounting: "회계", finance: "금융 / IB",
+      tech: "IT / Tech", engineering: "엔지니어링", law: "로펌 / 법률",
+      marketing: "마케팅 / 영업", strategy: "경영전략", other: "기타"
+    };
+
+    const typeLabels = {
+      all: "전체", bigfour: "Big 4", ib: "IB / 증권 / 자산운용", consulting: "컨설팅펌",
+      tech: "Tech", law: "로펌", corporate: "대기업 / 일반기업", startup: "스타트업",
+      academia: "대학원 / 학계", other: "기타"
+    };
+
+    let activeFilters = { field: "all", type: "all" };
+    let coffeechatOnly = false;
+    let searchTerm = "";
+
+    const alumniGrid = document.getElementById("alumniGrid");
+    const emptyState = document.getElementById("alumniEmptyState");
+    const resultsCount = document.getElementById("alumniResultsCount");
+
+    function getInitials(name) {
+      const clean = name.trim();
+      if (/^[A-Za-z\s]+$/.test(clean)) {
+        const parts = clean.split(/\s+/);
+        return (parts[0][0] + (parts[1] ? parts[1][0] : "")).toUpperCase();
+      }
+      return clean.slice(-2);
+    }
+
+    function matchesSearch(a, term) {
+      if (!term) return true;
+      const haystack = (a.name + " " + a.company + " " + a.role + " " + a.major).toLowerCase();
+      return haystack.includes(term.toLowerCase());
+    }
+
+    function renderAlumni() {
+      const filtered = alumniData.filter((a) => {
+        if (activeFilters.field !== "all" && a.field !== activeFilters.field) return false;
+        if (activeFilters.type !== "all" && a.type !== activeFilters.type) return false;
+        if (coffeechatOnly && !a.kakao) return false;
+        if (!matchesSearch(a, searchTerm)) return false;
+        return true;
+      });
+
+      resultsCount.textContent = filtered.length === alumniData.length
+        ? "전체 " + alumniData.length + "명의 알럼을 확인해보세요."
+        : filtered.length + "명의 알럼을 찾았어요. (전체 " + alumniData.length + "명)";
+
+      alumniGrid.innerHTML = "";
+      emptyState.style.display = filtered.length === 0 ? "block" : "none";
+
+      filtered.forEach((a, idx) => {
+        const card = document.createElement("div");
+        card.className = "alumni-card";
+
+        const canCoffeechat = !!a.kakao;
+        const badge = canCoffeechat
+          ? '<span class="badge-coffeechat">☕ 커피챗 가능</span>'
+          : '<span class="badge-coffeechat badge-unavailable">커피챗 불가능</span>';
+
+        const profileBtn = a.linkedin
+          ? '<a href="' + a.linkedin + '" target="_blank" rel="noopener noreferrer" class="alumni-btn alumni-btn-outline">프로필 보기</a>'
+          : '<span class="alumni-btn alumni-btn-outline alumni-btn-disabled">프로필 준비중</span>';
+
+        const chatBtn = canCoffeechat
+          ? '<button class="alumni-btn alumni-btn-gold" onclick="openCoffeechatModal(' + idx2GlobalIndex(a) + ')">커피챗 신청</button>'
+          : '<span class="alumni-btn alumni-btn-gold alumni-btn-disabled">문의 불가</span>';
+
+        card.innerHTML =
+          '<div class="alumni-card-top">' +
+            '<div class="alumni-avatar">' + getInitials(a.name) + '</div>' +
+            '<div class="alumni-id">' +
+              '<div class="alumni-name">' + a.name + '</div>' +
+              '<div class="alumni-major">' + (a.major || "Major 정보 없음") + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="alumni-role-box">' +
+            '<div class="alumni-company">' + a.company + '</div>' +
+            (a.role ? '<div class="alumni-role">' + a.role + '</div>' : '') +
+          '</div>' +
+          '<div class="alumni-badge-row">' + badge + '</div>' +
+          '<div class="alumni-actions">' + profileBtn + chatBtn + '</div>';
+
+        alumniGrid.appendChild(card);
+      });
+    }
+
+    // helper to find the true index within alumniData (since idx from filtered array won't match)
+    function idx2GlobalIndex(alumniObj) {
+      return alumniData.indexOf(alumniObj);
+    }
+
+    /* ---- Filter interactions ---- */
+
+    document.querySelectorAll(".filter-group").forEach((group) => {
+      group.addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest("[data-toggle-group]");
+        const optionBtn = e.target.closest(".filter-dropdown-menu button");
+
+        if (optionBtn) {
+          const filterType = optionBtn.getAttribute("data-filter-type");
+          const value = optionBtn.getAttribute("data-value");
+
+          activeFilters[filterType] = value;
+
+          group.querySelectorAll(".filter-dropdown-menu button").forEach((b) => b.classList.remove("active"));
+          optionBtn.classList.add("active");
+
+          const mainBtn = group.querySelector("[data-toggle-group]");
+          const label = filterType === "field" ? "분야" : "기업유형";
+          mainBtn.textContent = (value === "all" ? label : (filterType === "field" ? fieldLabels[value] : typeLabels[value])) + " ▾";
+
+          group.classList.remove("open");
+          renderAlumni();
+          return;
+        }
+
+        if (toggleBtn) {
+          group.classList.toggle("open");
+        }
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".filter-group")) {
+        document.querySelectorAll(".filter-group.open").forEach((g) => g.classList.remove("open"));
+      }
+    });
+
+    const coffeechatCheckbox = document.getElementById("coffeechatOnly");
+
+    if (coffeechatCheckbox) {
+        coffeechatCheckbox.addEventListener("change", (e) => {
+            coffeechatOnly = e.target.checked;
+            renderAlumni();
+        });
+    }
+
+    document.getElementById("alumniSearch").addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim();
+      renderAlumni();
+    });
+
+    /* ---- Coffee chat modal ---- */
+
+    let currentCoffeechatAlumni = null;
+
+    function openCoffeechatModal(index) {
+      const a = alumniData[index];
+      currentCoffeechatAlumni = a;
+
+      document.getElementById("coffeechatName").textContent = a.name;
+      document.getElementById("coffeechatCompany").textContent = a.company + (a.role ? " · " + a.role : "");
+
+      const template =
+        "안녕하세요 " + a.name + " 선배님, 저는 UIUC KOJOBS에서 활동 중인 후배입니다. " +
+        a.company + "에서의 커리어에 대해 궁금한 점이 많아 커피챗을 요청드리고 싶습니다. " +
+        "편하신 시간에 잠깐 이야기 나눌 수 있을까요? 감사합니다!";
+
+      document.getElementById("coffeechatMessage").textContent = template;
+
+      const linkedinBtn = document.getElementById("coffeechatLinkedinBtn");
+      if (a.linkedin) {
+        linkedinBtn.href = a.linkedin;
+        linkedinBtn.style.display = "flex";
+      } else {
+        linkedinBtn.style.display = "none";
+      }
+
+      document.getElementById("coffeechatOverlay").classList.add("show");
+    }
+
+    function closeCoffeechatModal() {
+      document.getElementById("coffeechatOverlay").classList.remove("show");
+    }
+
+    function copyCoffeechatMessage() {
+      const text = document.getElementById("coffeechatMessage").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("coffeechatCopyBtn");
+        const original = btn.textContent;
+        btn.textContent = "복사 완료! 카카오톡에 붙여넣어보세요";
+        setTimeout(() => { btn.textContent = original; }, 2000);
+      });
+    }
+
+    document.getElementById("coffeechatOverlay").addEventListener("click", function (e) {
+      if (e.target === this) closeCoffeechatModal();
+    });
+
+    /* ---- Initial render ---- */
+    renderAlumni();
+
+    /* ---- Fade up scroll animation ---- */
+    (function () {
+      const fadeEls = document.querySelectorAll(".fade-up");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("show");
+        });
+      }, { threshold: 0.1 });
+
+      fadeEls.forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>

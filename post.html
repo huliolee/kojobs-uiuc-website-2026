@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post | KOJOBS UIUC</title>
+
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+
+<body>
+  
+  <main class="site-container post-page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <a href="index.html" class="logo-wrap">
+        <img src="images/kojobs_logo.png" alt="KOJOBS Logo" />
+        <h1>KOJOBS UIUC</h1>
+      </a>
+
+      <nav class="nav">
+
+        <a href="index.html">Home</a>
+
+        <div class="nav-dropdown">
+          <a href="about.html" class="nav-main-link">About</a>
+
+          <div class="dropdown-menu">
+            <a href="about.html">About KOJOBS</a>
+            <a href="career-roadmap.html">Career Roadmap</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <a href="notice.html" class="nav-main-link">Notice</a>
+
+          <div class="dropdown-menu">
+            <a href="notice.html">Events</a>
+            <a href="job-posting.html">Job Posting</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <a href="team.html" class="nav-main-link">Team</a>
+
+          <div class="dropdown-menu">
+            <a href="team.html">Executive Board</a>
+            <a href="alumni-network.html">Alumni Network</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <a href="contact.html" class="nav-main-link">Contact</a>
+
+          <div class="dropdown-menu">
+            <a href="contact.html">Contact</a>
+            <a href="partnership.html">Partnership</a>
+          </div>
+        </div>
+
+        <a href="#"
+          class="apply-btn"
+          onclick="openApplicationClosedPopup(event)">
+          Apply Now
+        </a>
+      </nav>
+    </header>
+
+    <section class="post-detail fade-up">
+
+      <div class="post-title-area">
+        <h2 id="postTitle">Post Title</h2>
+      </div>
+
+      <div class="post-meta">
+        <h2 id="postAuthor">Author: ~~~</h2>
+        <h2 id="postDate">Date: ~~~</h2>
+      </div>
+
+      <div class="post-photo-grid" id="postPhotos">
+        <!-- JavaScript will add photos here -->
+      </div>
+
+      <div class="post-buttons">
+        <a href="notice.html">Back</a>
+        <a href="#" id="nextPostBtn">Next</a>
+      </div>
+
+    </section>
+    
+    <!-- FOOTER -->
+    <footer class="footer fade-up">
+      <h3>University of Illinois at Urbana-Champaign</h3>
+      <h3>Korean Career Community KOJOBS</h3>
+      <h3>Contact: kojobsillinois@gmail.com</h3>
+    </footer>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

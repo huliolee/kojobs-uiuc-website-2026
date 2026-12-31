@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Posting | KOJOBS UIUC</title>
+
+  <link rel="stylesheet" href="CSS/style.css" />
+
+  <style>
+    /* New KOTRA postings: urgent ASAP status */
+    .job-status-badge.asap {
+      color: #c62828 !important;
+      background-color: #ffe3e3 !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="site-container jobs-page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <a href="index.html" class="logo-wrap">
+        <img src="images/kojobs_logo.png" alt="KOJOBS Logo" />
+        <h1>KOJOBS UIUC</h1>
+      </a>
+
+      <nav class="nav">
+
+        <a href="index.html">Home</a>
+
+        <div class="nav-dropdown">
+          <a href="about.html" class="nav-main-link">About</a>
+
+          <div class="dropdown-menu">
+            <a href="about.html">About KOJOBS</a>
+            <a href="career-roadmap.html">Career Roadmap</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <a href="notice.html" class="nav-main-link">Notice</a>
+
+          <div class="dropdown-menu">
+            <a href="notice.html">Events</a>
+            <a href="job-posting.html">Job Posting</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <a href="team.html" class="nav-main-link">Team</a>
+
+          <div class="dropdown-menu">
+            <a href="team.html">Executive Board</a>
+            <a href="alumni-network.html">Alumni Network</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <a href="contact.html" class="nav-main-link">Contact</a>
+
+          <div class="dropdown-menu">
+            <a href="contact.html">Contact</a>
+            <a href="partnership.html">Partnership</a>
+          </div>
+        </div>
+
+        <a href="#"
+          class="apply-btn"
+          onclick="openApplicationClosedPopup(event)">
+          Apply Now
+        </a>
+      </nav>
+    </header>
+
+    <!-- PAGE INTRO -->
+    <section class="fade-up" style="padding: 60px 58px 0 58px; text-align:center;">
+      <h1 style="font-size:44px; font-weight:900; color:var(--navy); margin-bottom:14px;">Job Posting</h1>
+      <p style="font-size:18px; color:#4a4a4a; font-weight:600;">미국 &amp; 한국의 최신 채용공고를 분야별로 확인하고 바로 지원해보세요.</p>
+    </section>
+
+    <!-- SEARCH + FILTERS -->
+    <section class="alumni-toolbar fade-up">
+
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="jobSearch" placeholder="기업명, 직무명 키워드로 검색해보세요" />
+      </div>
+
+      <div class="alumni-filters">
+
+        <div class="filter-group">
+          <button class="filter-tab-btn active" data-toggle-group>분야 ▾</button>
+          <div class="filter-dropdown-menu">
+            <button data-filter-type="category" data-value="all" class="active">전체</button>
+            <button data-filter-type="category" data-value="제약·바이오">제약·바이오</button>
+            <button data-filter-type="category" data-value="디자인">디자인</button>
+            <button data-filter-type="category" data-value="이공계">이공계</button>
+            <button data-filter-type="category" data-value="문과·경상">문과·경상</button>
+            <button data-filter-type="category" data-value="IT">IT</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <button class="filter-tab-btn" data-toggle-group>고용형태 ▾</button>
+          <div class="filter-dropdown-menu">
+            <button data-filter-type="empType" data-value="all" class="active">전체</button>
+            <button data-filter-type="empType" data-value="fulltime">정규직 / 신입</button>
+            <button data-filter-type="empType" data-value="internship">인턴</button>
+            <button data-filter-type="empType" data-value="contract">계약직</button>
+            <button data-filter-type="empType" data-value="parttime">파트타임</button>
+            <button data-filter-type="empType" data-value="other">기타</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <button class="filter-tab-btn" data-toggle-group>정렬 ▾</button>
+          <div class="filter-dropdown-menu">
+            <button data-filter-type="sort" data-value="default" class="active">기본순</button>
+            <button data-filter-type="sort" data-value="deadline">마감임박순</button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- COUNTRY TABS -->
+    <section class="filter-section fade-up" style="padding-bottom: 0;">
+      <div class="filter-tabs" id="countryTabs">
+        <button class="filter-tab-btn active" data-country="all">전체</button>
+        <button class="filter-tab-btn" data-country="usa">🇺🇸 USA</button>
+        <button class="filter-tab-btn" data-country="korea">🇰🇷 Korea</button>
+      </div>
+    </section>
+
+    <!-- RESULTS COUNT -->
+    <p class="alumni-results-count" id="jobsResultsCount">전체 13건의 채용공고를 확인해보세요.</p>
+    
+    <!-- STUDY GROUP APPLICATION -->
+    <section class="study-group-section fade-up">
+      <div class="study-group-banner">
+        <div class="study-group-icon-wrap" aria-hidden="true">
+          <svg class="study-group-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- heads -->
+            <circle cx="32" cy="20" r="9"></circle>
+            <circle cx="16" cy="24" r="7"></circle>
+            <circle cx="48" cy="24" r="7"></circle>
+
+            <!-- bodies -->
+            <path d="M21 52v-7c0-7 4.8-12 11-12s11 5 11 12v7z"></path>
+            <path d="M6 51v-5c0-5.5 3.8-9.5 9-9.5h3c1.4 0 2.7.2 3.8.7V51z"></path>
+            <path d="M58 51v-5c0-5.5-3.8-9.5-9-9.5h-3c-1.4 0-2.7.2-3.8.7V51z"></path>
+          </svg>
+        </div>
+
+        <div class="study-group-divider"></div>
+
+        <div class="study-group-copy">
+          <h2>Job Posting Open Chat</h2>
+          <p>Join KOJOBS Job Posting Open Chat for More Informations!</p>
+        </div>
+
+        <a href="https://open.kakao.com/o/gY7abOOi"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="study-group-apply-btn"
+          aria-label="Study Group Application">
+          <span>Apply Here</span>
+          <span class="study-group-external-icon" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- JOB LISTINGS (grouped by category) -->
+    <section class="roadmap-section fade-up" style="padding-top: 0;">
+      <div id="jobsContainer"></div>
+      <p class="alumni-empty-state" id="jobsEmptyState">검색 조건에 맞는 공고가 없어요. 다른 키워드로 검색해보세요.</p>
+    </section>
+
+    <!-- CAUTION NOTE -->
+    <section class="fade-up" style="padding: 0 58px 50px 58px;">
+      <p class="jobs-caution">⚠️ 미국 채용공고는 조기 마감될 수 있으며, 취업 허가·비자 스폰서십·U.S. Person 요건은 공고별로 다릅니다. 한국 채용공고는 코잡스가 확인한 링크와 제목을 기준으로 안내됩니다. 지원 전 공식 공고 페이지에서 마감일과 최신 상태를 다시 확인해주세요. (기준일: 2026-08-21)<br />마감일이 정확한 날짜(YYYY-MM-DD)로 입력된 공고는 그 날짜가 지나면 목록에서 자동으로 사라져요. 나중에 공고를 추가/수정할 때는 가능하면 정확한 마감일을 입력해주세요.</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer fade-up">
+      <h3>University of Illinois at Urbana-Champaign</h3>
+      <h3>Korean Career Community KOJOBS</h3>
+      <h3>Contact: kojobsillinois@gmail.com</h3>
+    </footer>
+
+  </main>
+
+  <!-- ASK KOJOBS NETWORK MODAL -->
+  <div class="popup-overlay" id="referralOverlay">
+    <div class="popup-box coffeechat-box">
+      <button class="popup-close" onclick="closeReferralModal()">×</button>
+
+      <h2 id="referralCompany">기업명</h2>
+      <p class="coffeechat-sub" id="referralRole">직무명</p>
+
+      <div class="coffeechat-message-box">
+        <p id="referralMessage">메시지 템플릿</p>
+      </div>
+
+      <button class="quick-btn navy-btn" id="referralCopyBtn" onclick="copyReferralMessage()" style="width:100%; margin-bottom:14px;">메시지 복사하기</button>
+
+      <a href="alumni-network.html" class="popup-apply-btn" style="margin-top:6px;">Alumni Network</a>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+
+  <script>
+    /* =========================================================
+       JOB POSTINGS DATA
+       Updated: 2026-08-21 · expired postings removed + 3 ADP openings added
+    ========================================================= */
+
+    const jobsData = [
+      { category: '디자인', company: 'Nongshim USA', role: 'Package Design Associate', location: '공식 공고에서 확인', employment: '공식 공고에서 확인', empType: 'other', posted: '2026-08-21 확인', deadline: '공고에서 확인', status: '현재 지원 링크 확인', link: 'https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6aa48373-3ed3-4d60-ad3e-50273d106d20&ccId=19000101_000001&lang=en_US&source=LI&selectedMenuKey=CurrentOpenings&ref=levels.fyi&src=levels.fyi&utm_source=levels.fyi&jobId=955841', note: 'ADP Workforce Now 공식 채용 페이지 · 상세 직무/근무지는 지원 페이지에서 확인', country: 'usa' },
+      { category: '문과·경상', company: 'Nongshim USA', role: 'Accounting Associate', location: '공식 공고에서 확인', employment: '공식 공고에서 확인', empType: 'other', posted: '2026-08-21 확인', deadline: '공고에서 확인', status: '현재 지원 링크 확인', link: 'https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6aa48373-3ed3-4d60-ad3e-50273d106d20&ccId=19000101_000001&lang=en_US&source=LI&selectedMenuKey=CurrentOpenings&ref=levels.fyi&src=levels.fyi&utm_source=levels.fyi&jobId=954237', note: 'ADP Workforce Now 공식 채용 페이지 · 상세 직무/근무지는 지원 페이지에서 확인', country: 'usa' },
+      { category: '문과·경상', company: 'Nongshim USA', role: 'Purchasing Planning Associate', location: '공식 공고에서 확인', employment: '공식 공고에서 확인', empType: 'other', posted: '2026-08-21 확인', deadline: '공고에서 확인', status: '현재 지원 링크 확인', link: 'https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6aa48373-3ed3-4d60-ad3e-50273d106d20&ccId=19000101_000001&lang=en_US&source=LI&selectedMenuKey=CurrentOpenings&ref=levels.fyi&src=levels.fyi&utm_source=levels.fyi&jobId=955354', note: 'ADP Workforce Now 공식 채용 페이지 · 상세 직무/근무지는 지원 페이지에서 확인', country: 'usa' },
+      { category: '문과·경상', company: 'Fursys USA', role: 'Accountant', location: 'Ridgefield, NJ', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Fursys USA - Accountant'), detailLink: 'https://docs.google.com/document/d/1AX2oOwNynh30h9_UExRtA3zMmK_R3kmttxuMelAyH-0/edit?usp=sharing', note: 'Quickbook 경험자 및 뉴저지 거주자 우대', country: 'usa' },
+      { category: '디자인', company: 'Fursys USA', role: 'CAD 디자이너', location: 'Ridgefield, NJ', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Fursys USA - CAD 디자이너'), detailLink: 'https://docs.google.com/document/d/10_AJQ0-VfXk0XB7KBGnM8_hRlCffvuX3INUhI7xkCEw/edit?usp=sharing', note: '뉴저지 거주자 우대', country: 'usa' },
+      { category: '이공계', company: 'KIOTI', role: 'Jr. Product Engineer', location: 'Wendell, NC', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] KIOTI - Jr. Product Engineer'), detailLink: 'https://docs.google.com/document/d/1mSpzl7t8E0UVAzVIL8oRgL_oeL885QqHOIykxCSE1c4/edit?tab=t.0', note: 'John Deere, Kubota에 이은 시총 Compact Tractor 리더', country: 'usa' },
+      { category: '문과·경상', company: '한국 투자 증권 뉴욕법인', role: 'Brokerage Operations Assistant(Junior)', location: 'NYC, NY', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] 한국 투자 증권 뉴욕법인 - Brokerage Operations Assistant(Junior)'), detailLink: 'https://docs.google.com/document/d/1izGCdN2P4meRT6e0hxItZ2qJWIunAe6VNjWuFP3kHD8/edit?usp=sharing', note: 'STEM OPT Only, 기 졸업자 Only', country: 'usa' },
+      { category: '이공계', company: 'SK에코플랜트', role: 'Construction Engineer (WWT)', location: 'Lafayette, IN', employment: '계약직(2년)', empType: 'contract', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] SK에코플랜트 - Construction Engineer (WWT)'), detailLink: 'https://docs.google.com/document/d/1_cJv-EYr5Py5tIABIgkHP4DprogCZ1fIIFKU7pK3w2s/edit?tab=t.0', note: 'N/A', country: 'usa' },
+      { category: '이공계', company: 'SK에코플랜트', role: 'Architectural Construction Coordinator', location: 'Lafayette, IN', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] SK에코플랜트 - Architectural Construction Coordinator'), detailLink: 'https://docs.google.com/document/d/1QDPSsIbvd_byHHdfMNps4VpDqBddQInlTMGlwWGa5sU/edit?usp=sharing', note: 'N/A', country: 'usa' },
+      { category: '이공계', company: 'SK에코플랜트', role: 'Safety and Health Engineer', location: 'Lafayette, IN', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] SK에코플랜트 - Safety and Health Engineer'), detailLink: 'https://docs.google.com/document/d/1muJ9dBpwWVDj0fTdc8wRUztaDzjM4VdJJhw4jQYdhKg/edit?usp=sharing', note: '5년 경력, 연봉 $100,000 부터 경력에 따라 조정', country: 'usa' },
+      { category: '이공계', company: 'SK에코플랜트', role: 'Construction Engineer (Electrical)', location: 'Lafayette, IN', employment: '계약직(2년)', empType: 'contract', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] SK에코플랜트 - Construction Engineer (Electrical)'), detailLink: 'https://docs.google.com/document/d/1muJ9dBpwWVDj0fTdc8wRUztaDzjM4VdJJhw4jQYdhKg/edit?tab=t.0', note: 'Minimum 2 years of experience in construction-related roles.', country: 'usa' },
+      { category: '이공계', company: 'Seoyon E-Hwa', role: 'Quality Control', location: 'Montgomery, AL', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Seoyon E-Hwa - Quality Control'), detailLink: 'https://docs.google.com/document/d/1pYyqWKOsjAUZdatq58TzOLk_JddLrDXfGI4NVDs723E/edit?usp=sharing', note: 'OPT 종료후 E-2 및 영주권 지원', country: 'usa' },
+      { category: '문과·경상', company: 'Seoyon E-Hwa', role: 'Finance', location: 'Montgomery, AL', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Seoyon E-Hwa - Finance'), detailLink: 'https://docs.google.com/document/d/1DhbX6p8IsS02PQZRfl4v5uMuKwTzMaEmTQoyiuFk4w4/edit?usp=sharing', note: 'OPT 종료후 E-2 및 영주권 지원', country: 'usa' },
+      { category: '문과·경상', company: 'SENA', role: 'jr. accountant (Bi-lingual in Korean)', location: 'Irvine, CA', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] SENA - jr. accountant (Bi-lingual in Korean)'), detailLink: 'https://docs.google.com/document/d/1LunR4KmwapTSkGnukaYiJZrJPjsaq4sKeo1aOkYP1UI/edit?usp=sharing', note: '모터사이클 커뮤니케이션 시장 글로벌 1위', country: 'usa' },
+      { category: '문과·경상', company: 'LX Pantos', role: 'Logistics Coordinator', location: 'Ravenna, OH', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: 'ASAP', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LX Pantos - Logistics Coordinator'), detailLink: 'https://docs.google.com/document/d/1BaH92J96gSP3ym2G_cbgvS2un0_WZcOPxybOwT-WqoI/edit?usp=sharing', note: 'N/A', country: 'usa' },
+      { category: '문과·경상', company: 'LX Pantos', role: 'Logistics Specialist', location: 'Ellabell, GA', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: 'ASAP', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LX Pantos - Logistics Specialist'), detailLink: 'https://docs.google.com/document/d/1BaH92J96gSP3ym2G_cbgvS2un0_WZcOPxybOwT-WqoI/edit?usp=sharing', note: 'N/A', country: 'usa' },
+      { category: '문과·경상', company: 'Hyundai Corporation USA', role: 'Operations', location: 'Houston, TX', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: 'ASAP', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Hyundai Corporation USA - Operations'), detailLink: 'https://docs.google.com/document/d/1J5GMSEhwFLAq8Gu15DMM9s7pWMPcsTrWXSchUjiKxnY/edit?usp=sharing', note: 'N/A', country: 'usa' },
+      { category: '문과·경상', company: 'Hyundai Corporation USA', role: 'Sales', location: 'Houston, TX', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: 'ASAP', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Hyundai Corporation USA - Sales'), detailLink: 'https://docs.google.com/document/d/11VLx8BvB1x4gyKjdqoXAbud0stT16nAA45IGlOYPDMs/edit?usp=sharing', note: 'N/A', country: 'usa' },
+      { category: '문과·경상', company: 'EveryDaze', role: 'B2B Logistics Associate', location: 'Flushing, NY', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] EveryDaze - B2B Logistics Associate'), detailLink: 'https://docs.google.com/document/d/1_02ElhekbpC1UYPkrpLUByd-B04r9dxvbKd3LYEUhLk/edit?usp=sharing', note: 'N/A', country: 'usa' },
+      { category: '문과·경상', company: 'EveryDaze', role: 'Wholesales Sales & Support Associate', location: 'Flushing, NY', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] EveryDaze - Wholesales Sales & Support Associate'), detailLink: 'https://docs.google.com/document/d/1FniepiLbBJsMnRnlTtLNSigMbeAwTI-OndnDI15Sy-g/edit?tab=t.0', note: 'N/A', country: 'usa' },
+      { category: '문과·경상', company: 'EveryDaze', role: 'Warehouse Inventory Control & WMS Specialist', location: 'Flushing, NY', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] EveryDaze - Warehouse Inventory Control & WMS Specialist'), detailLink: 'https://docs.google.com/document/d/1gu_ZL_6icECzmF1xltNjMWkHepGWXN8UoJeTuD-Nv-Q/edit?usp=sharing', note: 'N/A', country: 'usa' },
+      { category: 'IT', company: 'Universal Steel (USP)', role: 'Junior IT Support Specialist', location: 'Fort lee, NJ', employment: '정규직', empType: 'fulltime', posted: '2026-09-22 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Universal Steel (USP) - Junior IT Support Specialist'), detailLink: 'https://docs.google.com/document/d/1OYOQJCT4MY7dgcIqaD0j8-Z4STGYu3WR_VIKZXFdZ90/edit?tab=t.0', note: 'OPT 지원 가능, 뉴저지 거주자 우대', country: 'usa' },
+      { category: '이공계', company: 'LG에너지 솔루션', role: 'Engineer I, Environment & Sustainability', location: 'Queen Creek, AZ', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://docs.google.com/document/d/1Y7iP5gqe1xGG1YUci3VAIOLwDoxQ55E-ISUgRtwoIg0/edit?usp=sharing', note: 'Relocation 비용 지원, OPT 종료 후 영주권 지원 가능', country: 'usa'},
+
+      { category: '이공계', company: 'LG에너지 솔루션', role: 'Engineer I, Environment & Sustainability', location: 'Queen Creek, AZ', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LG에너지 솔루션 - Engineer I, Environment & Sustainability'), detailLink: 'https://docs.google.com/document/d/1Y7iP5gqe1xGG1YUci3VAIOLwDoxQ55E-ISUgRtwoIg0/edit?tab=t.0', note: 'Relocation 비용 지원, OPT 종료 후 영주권 지원 가능', country: 'usa' },
+      { category: '이공계', company: 'LG에너지 솔루션', role: 'Engineer II, Environment & Sustainability', location: 'Queen Creek, AZ', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LG에너지 솔루션 - Engineer II, Environment & Sustainability'), detailLink: 'https://docs.google.com/document/d/12kWPzzPFBARJCNewQWaH98TQEhidBNRsinNzMHY2lZc/edit?usp=sharing', note: 'Relocation 비용 지원, OPT 종료 후 영주권 지원 가능, 3년 경력 이상', country: 'usa' },
+      { category: '문과·경상', company: 'LG에너지 솔루션', role: 'Specialist I, Procurement (Construction)', location: 'Queen Creek, AZ', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LG에너지 솔루션 - Specialist I, Procurement (Construction)'), detailLink: 'https://docs.google.com/document/d/1IicJG0pDOEZcVP20xsx1f2NnWFsipRhVWcVFfDZlToY/edit?tab=t.0', note: 'Relocation 비용 지원', country: 'usa' },
+      { category: '문과·경상', company: 'LG에너지 솔루션', role: 'Specialist I, Procurement (MRO)', location: 'Queen Creek, AZ', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LG에너지 솔루션 - Specialist I, Procurement (MRO)'), detailLink: 'https://docs.google.com/document/d/1LwmmsSK4NqGmKQtX93hxlGbFzRbUi022Itb8-cc6Xrc/edit?tab=t.0', note: 'Relocation 비용 지원', country: 'usa' },
+      { category: '이공계', company: 'LG에너지 솔루션', role: 'Engineer I, Equipment', location: 'Queen Creek, AZ', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LG에너지 솔루션 - Engineer I, Equipment'), detailLink: 'https://docs.google.com/document/d/1COQIXyixIB1eDt1IJ0VqABJ36P-WmBdM2VaXBo52eDo/edit?tab=t.0', note: 'Relocation 비용 지원, OPT 종료 후 영주권 지원 가능', country: 'usa' },
+      { category: '이공계', company: 'LG에너지 솔루션', role: 'Engineer I, Production', location: 'Queen Creek, AZ', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LG에너지 솔루션 - Engineer I, Production'), detailLink: 'https://docs.google.com/document/d/1TUIZ5QOICW8Puya_HtvRcTnGjGweq2lF92CQCTm9TzQ/edit?tab=t.0#heading=h.stc62uwcgqp8', note: 'Relocation 비용 지원, OPT 종료 후 영주권 지원 가능', country: 'usa' },
+      { category: '이공계', company: 'LG에너지 솔루션', role: 'Supervisor I, Production', location: 'Queen Creek, AZ', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LG에너지 솔루션 - Supervisor I, Production'), detailLink: 'https://docs.google.com/document/d/1hQ6eJrRX7ShZTyMaXqL33pWTmW52zb0GTJmrysQjEsU/edit?tab=t.0', note: 'Relocation 비용 지원', country: 'usa' },
+      { category: '이공계', company: 'LG에너지 솔루션', role: 'Engineer, Facility', location: 'Queen Creek, AZ', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LG에너지 솔루션 - Engineer, Facility'), detailLink: 'https://docs.google.com/document/d/1FigLBYZEn_qf4v6Av1XVisbyCXxwn1kyMhZyD198AnM/edit?usp=sharing', note: 'Relocation 비용 지원, OPT 종료 후 영주권 지원 가능', country: 'usa' },
+      { category: '문과·경상', company: 'LG에너지 솔루션', role: 'Specialist II, Materials Management', location: 'Queen Creek, AZ', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LG에너지 솔루션 - Specialist II, Materials Management'), detailLink: 'https://docs.google.com/document/d/1Q8uUU7SxZQyhVuQpXDxOpLIG6BXyJFhd_8PBXTgieYQ/edit?usp=sharing', note: 'Relocation 비용 지원, 3년 경력 이상', country: 'usa' },
+      { category: '이공계', company: 'LG에너지 솔루션', role: 'Specialist II, Safety and Health', location: 'Queen Creek, AZ', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LG에너지 솔루션 - Specialist II, Safety and Health'), detailLink: 'https://docs.google.com/document/d/1lKecgwNsIeWf2Ex2h0sLwQhjl3j7dHCsT77WkuMuij8/edit?tab=t.0', note: 'Relocation 비용 지원, ASAP, 3년 경력 이상', country: 'usa' },
+      { category: '문과·경상', company: 'LG에너지 솔루션', role: 'Specialist II, Culture & Engagement', location: 'Queen Creek, AZ', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LG에너지 솔루션 - Specialist II, Culture & Engagement'), detailLink: 'https://docs.google.com/document/d/1PflOlSzauDbgSE27nTR9yzdY5IEtHtWh0-hNBR6hqiY/edit?tab=t.0', note: 'Relocation 비용 지원, 3년 경력 이상', country: 'usa' },
+      { category: '문과·경상', company: 'LG에너지 솔루션', role: 'Specialist II, Warehouse Operations', location: 'Queen Creek, AZ', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LG에너지 솔루션 - Specialist II, Warehouse Operations'), detailLink: 'https://docs.google.com/document/d/1rc1grEsjQYhO6_xKp2QDkg6MCaZKFfAGMzrBJQtD5pw/edit?usp=sharing', note: 'Relocation 비용 지원, 3년 경력 이상', country: 'usa' },
+      { category: 'IT', company: 'LG에너지 솔루션', role: 'Engineer II, IT Planning', location: 'Queen Creek, AZ', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LG에너지 솔루션 - Engineer II, IT Planning'), detailLink: 'https://docs.google.com/document/d/1HxUgHH1fAO8VpcGCFRCc7QtJj9WYmjPo75tXD5lFKjY/edit?tab=t.0#heading=h.zaujed2rxbgz', note: 'Relocation 비용 지원, OPT 종료 후 영주권 지원 가능, 3년 경력 이상', country: 'usa' },
+      { category: '문과·경상', company: 'LG에너지 솔루션', role: 'Battery Pack In/Out-bound Logistics Specialist', location: 'Phoenix, AZ', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LG에너지 솔루션 - Battery Pack In/Out-bound Logistics Specialist'), detailLink: 'https://docs.google.com/document/d/1LhlTRWncVScQrf2ZEFsn11LOFJN08qcxEkLBIz0t-p0/edit?tab=t.0', note: 'Relocation 비용 지원', country: 'usa' },
+      { category: '이공계', company: 'LG에너지 솔루션', role: 'Engineer I, Quality', location: 'Phoenix, AZ', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] LG에너지 솔루션 - Engineer I, Quality'), detailLink: 'https://docs.google.com/document/d/1fCqp0FHOvn59cFCaoo0pYxHzdOJYtsfrq5stsH_WuiE/edit?tab=t.0', note: 'Relocation 비용 지원, 3년 경력 이상', country: 'usa' },
+      { category: '문과·경상', company: 'Ultium Cells', role: 'Interpreter', location: 'Spring Hill, TN', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Ultium Cells - Interpreter'), detailLink: 'https://docs.google.com/document/d/1nRjIJRvLNBlT8DC0b5ntHSg8kEjLafo5v9C3k-kJcP0/edit?tab=t.0', note: 'N/A', country: 'usa' },
+      { category: '문과·경상', company: 'Ultium Cells', role: 'Financial Planning Specialist I', location: 'Spring Hill, TN', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Ultium Cells - Financial Planning Specialist I'), detailLink: 'https://docs.google.com/document/d/1m04DUUFMgpLnZGcCqQ1e102Gk94MPplQOUpUKs-hmzY/edit?tab=t.0', note: '2년 경력 이상', country: 'usa' },
+      { category: '이공계', company: 'Ultium Cells', role: 'Controls Engineer', location: 'Spring Hill, TN', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Ultium Cells - Controls Engineer'), detailLink: 'https://docs.google.com/document/d/1K5SVF6xmcSHYyFqy0HgmQy26cTbYHhpoXW7fcLtm1vg/edit?usp=sharing', note: 'N/A', country: 'usa' },
+      { category: '이공계', company: 'Ultium Cells', role: 'Safety Specialist', location: 'Warren, OH', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Ultium Cells - Safety Specialist'), detailLink: 'https://docs.google.com/document/d/1xqTQIiuR9O5axHVqDKHo09e4IFzeag-elZq62Gq8Ubs/edit?tab=t.0', note: 'N/A', country: 'usa' },
+      { category: '문과·경상', company: 'Ultium Cells', role: 'Treasury Specialist', location: 'Warren, OH', employment: '정규직', empType: 'fulltime', posted: '2026-09-28 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Ultium Cells - Treasury Specialist'), detailLink: 'https://docs.google.com/document/d/1iBNuHDbcOimKhYEIcWjXqTlV9YwWtA7xOAGeAgsG2IY/edit?usp=sharing', note: 'N/A', country: 'usa' },
+
+      { category: '문과·경상', company: 'NH Investment & Securities', role: 'Operations Associate', location: 'NYC, NY', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] NH Investment & Securities - Operations Associate'), detailLink:'https://docs.google.com/document/d/10BD3TPIkHS2tP7Qq7B5Rj3awZbQ4JBdJnAJ3xfKdGuE/edit?usp=sharing', note: 'N/A', country: 'usa', emailOnly: true },
+      { category: 'IT', company: '삼성전자', role: 'Data Analyst', location: 'Santa Ana, CA', employment: '계약직', empType: 'contract', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] 삼성전자 - Data Analyst'), detailLink:'https://docs.google.com/document/d/1qG-8h8uloQuKMtfkq94k5PAFDHARW-1zOjdZmDbTcHc/edit?usp=sharing', note: '3년 이상 경력 요구, $105K-', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'Amore Pacific', role: 'Consumer & Market Insights Manager', location: 'NYC, NY', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Amore Pacific - Consumer & Market Insights Manager'), detailLink:'https://docs.google.com/document/d/1JzMxEQG7_2zNHR6EZ16HEUS13sCv-G6EKNRyPmq0rYM/edit?usp=sharing', note: '3단계 면접 (HR>실무>임원)', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'Amore Pacific', role: 'Sulwhasoo Brand Strategy Specialist', location: 'NYC, NY', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: 'ASAP', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Amore Pacific - Sulwhasoo Brand Strategy Specialist'), detailLink:'https://docs.google.com/document/d/1BDbXxGxl5zA7wvRnwpCBE3Edkn98ZE5TK8Z5fjjW8kM/edit?usp=sharing', note: 'ASAP, 3단계 면접 (HR>실무>임원), Team First Mindset required, STEM OPT 선호', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: '삼성전자', role: 'CFO전담비서', location: 'Plano, TX', employment: '계약직', empType: 'contract', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] 삼성전자 - CFO전담비서'), detailLink:'https://docs.google.com/document/d/1qAp7fTEO8rek3fEDSixDpuW0ylo0D8k6jTuMt6qPiY4/edit?usp=sharing', note: 'N/A', country: 'usa', emailOnly: true },
+      { category: '디자인', company: 'EBIN New York', role: 'Graphic Designer', location: 'South Hackensack, NJ', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] EBIN New York - Graphic Designer'), detailLink:'https://docs.google.com/document/d/1wwncaedGSFx-fqaT0WKojyMvc6gULRqncU8dA1V3i1Q/edit?tab=t.0', note: 'https://www.ebinnewyork.com/', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'EBIN New York', role: 'Product Development', location: 'South Hackensack, NJ', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] EBIN New York - Product Development'), detailLink:'https://docs.google.com/document/d/1eGaP1cFYIib5C0bsD-lVknb7RJpZ4OyQXQIom7LHl6Y/edit?usp=sharing', note: 'https://www.ebinnewyork.com/', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'EBIN New York', role: 'GA/HR', location: 'South Hackensack, NJ', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] EBIN New York - GA/HR'), detailLink:'https://docs.google.com/document/d/1CwQ_EkLVWHUY0Kl-dqoqlvI6tavMA9gTby9SIsQkOvU/edit?usp=sharing', note: 'https://www.ebinnewyork.com/', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'EBIN New York', role: 'Accountant', location: 'South Hackensack, NJ', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] EBIN New York - Accountant'), detailLink:'https://docs.google.com/document/d/1LYfnZ8TkbAqCYvwGa9ue9WLaJfJLTb-oypucX3CS8Wg/edit?usp=sharing', note: 'https://www.ebinnewyork.com/', country: 'usa', emailOnly: true },
+      { category: 'IT', company: '신한은행 뉴욕법인', role: 'IT Specialist', location: 'NYC, NY', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] 신한은행 뉴욕법인 - IT Specialist'), detailLink:'https://docs.google.com/document/d/1t689nBFiwT_9XJtFLYKTBDnDJbYgkfldY_DyAAJNk6E/edit?usp=sharing', note: '3년 이상 관련 경력 필요', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: '신한은행 뉴욕법인', role: 'Investment Banking Associate', location: 'NYC, NY', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] 신한은행 뉴욕법인 - Investment Banking Associate'), detailLink:'https://docs.google.com/document/d/1hOf_sn4U-8vo8Yj6Cq5p-iL3p4JBdZ26vNhRHOmkOM0/edit?usp=sharing', note: 'Entry level', country: 'usa', emailOnly: true },
+      { category: '이공계', company: 'Orange Lab', role: '품질보증 품질 관리', location: 'Savannah, GA', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Orange Lab - 품질보증 품질 관리'), detailLink:'https://docs.google.com/document/d/1Hy_oyqFyvq_iH3QwOnhmM9W1qbRSMMSKjfeT29oyXeg/edit?tab=t.0', note: 'KISS product 생산법인, STEM OPT only', country: 'usa', emailOnly: true },
+      { category: '이공계', company: 'Orange Lab', role: 'R&D', location: 'Savannah, GA', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Orange Lab - R&D'), detailLink:'https://docs.google.com/document/d/1b59AC_jQWKZ0pmjtzgfIHeS95_CF42BSyV-VKnXeqLw/edit?usp=sharing', note: 'KISS product 생산법인, STEM OPT only', country: 'usa', emailOnly: true },
+      { category: '이공계', company: 'Orange Lab', role: '제조 배합 담당자', location: 'Savannah, GA', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Orange Lab - 제조 배합 담당자'), detailLink:'https://docs.google.com/document/d/1OqHxTIzr5NIIhsLgOUf78dCsc69TU3psJUEGyeB140g/edit?usp=sharing', note: 'KISS product 생산법인, STEM OPT only', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'Orange Lab', role: 'Accounting / General Admin', location: 'Savannah, GA', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Orange Lab - Accounting / General Admin'), detailLink:'https://docs.google.com/document/d/1GmfNfW60InxCO6VudI0XR55oJencZnk3eBNuiTVTotU/edit?usp=sharing', note: 'KISS product 생산법인, STEM OPT only', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'BBdotQ USA', role: '운영팀/직영팀/회계팀', location: 'Fort Lee, NJ', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] BBdotQ USA - 운영팀/직영팀/회계팀'), detailLink:'https://docs.google.com/document/d/1UbIFGJwAQqlCd65941j7kRHJM502Qc0zv66cF3fXWCI/edit?tab=t.0', note: 'N/A', country: 'usa', emailOnly: true },
+      { category: '이공계', company: '현대엔지니어링 아메리카', role: '복수의 포지션 (링크 확인 요)', location: 'Multi', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] 현대엔지니어링 아메리카 - 복수의 포지션'), detailLink:'https://docs.google.com/document/d/1HH-UUdyIOjGai5bHHue_CAaSw5oIV-M6S88y7u7Yu4k/edit?tab=t.0', note: '26년 12월 졸업예정자 지원 가능', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'SM America', role: '영업팀', location: 'Opelika, AL', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] SM America - 영업팀'), detailLink:'https://docs.google.com/document/d/1SVvt0pFg9RT3fpsrORCOrFSQCLBjMZdjxGxPoeqTqsc/edit?usp=sharing', note: '3개월 근무 후, 영주권 지원', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'SM America', role: '견적팀', location: 'Opelika, AL', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] SM America - 견적팀'), detailLink:'https://docs.google.com/document/d/1SVvt0pFg9RT3fpsrORCOrFSQCLBjMZdjxGxPoeqTqsc/edit?tab=t.0', note: '3개월 근무 후, 영주권 지원', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'ServeOne America', role: 'Account Coordinator', location: 'Multi (TN/OH/GA/MI)', employment: '정규직', empType: 'fulltime', posted: '2026-10-05 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] ServeOne America - Account Coordinator'), detailLink:'https://docs.google.com/document/d/1cjNxZRRosirwRWHueKidXLSdH91iJ4fXlnL96xadMvo/edit?usp=sharing', note: 'N/A', country: 'usa', emailOnly: true },{ category: '이공계', company: 'Moloco', role: 'Software Engineer Intern (3 months)', location: '공고에서 확인', employment: '인턴', empType: 'internship', posted: '2026-10-05 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://inthiswork.com/archives/402675', note: 'N/A', country: 'usa', emailOnly: false },
+      { category: '이공계', company: 'Google', role: 'Software Engineering Intern', location: '공고에서 확인', employment: '인턴', empType: 'internship', posted: '2026-10-05 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://elevate.iit.edu/jobs/google-inc-software-engineering-intern-bs-summer-2027/?utm', note: 'Summer 2027', country: 'usa', emailOnly: false },
+      { category: '이공계', company: 'CMTA', role: 'Electrical Engineering Intern', location: '공고에서 확인', employment: '인턴', empType: 'internship', posted: '2026-10-05 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://elevate.iit.edu/jobs/cmta-inc-electrical-engineering-intern-summer-2027-req-4279/?utm', note: 'Summer 2027', country: 'usa', emailOnly: false },
+      { category: '이공계', company: 'CMTA', role: 'Mechanical Engineer Intern', location: '공고에서 확인', employment: '인턴', empType: 'internship', posted: '2026-10-05 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://elevate.iit.edu/jobs/cmta-inc-mechanical-engineer-intern-summer-2027-req-4273/?utm', note: 'Summer 2027', country: 'usa', emailOnly: false },
+      { category: '문과·경상', company: 'PNC', role: 'Capital Markets Intern', location: '공고에서 확인', employment: '인턴', empType: 'internship', posted: '2026-10-05 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://elevate.iit.edu/jobs/pnc-financial-services-capital-markets-intern/?utm', note: 'N/A', country: 'usa', emailOnly: false },
+      { category: '문과·경상', company: 'IBM', role: 'Consultant Intern', location: '공고에서 확인', employment: '인턴', empType: 'internship', posted: '2026-10-05 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://careers.ibm.com/en_US/careers/JobDetail?jobId=128755&src=SN_LinkedIn', note: 'N/A', country: 'usa', emailOnly: false },
+
+      { category: '문과·경상', company: 'KOCHAM', role: 'Intern', location: 'NYC, NY', employment: '인턴 (12개월)', empType: 'internship', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] KOCHAM - Intern'), note: '세미나 및 행사 기획/운영, 무역/통상 관련 자료 조사 및 번역, 일반 행정 및 사무지원', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'Hwashin America', role: 'Purchasing Specialist', location: 'Dublin, GA', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Hwashin America - Purchasing Specialist'), note: '3년 이상 관련 경력 필요', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'Hwashin America', role: 'Material Specialist', location: 'Dublin, GA', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Hwashin America - Material Specialist'), note: '2년 이상 관련 경력 필요', country: 'usa', emailOnly: true },
+      { category: '이공계', company: 'Hwashin America', role: '생산지원 Specialist', location: 'Dublin, GA', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Hwashin America - 생산지원 Specialist'), note: '2년 이상 관련 경력 필요', country: 'usa', emailOnly: true },
+      { category: '이공계', company: 'Hwashin America', role: 'jr. Maintenance Engineer', location: 'Dublin, GA', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Hwashin America - jr. Maintenance Engineer'), note: 'N/A', country: 'usa', emailOnly: true },
+      { category: '이공계', company: 'Hwashin America', role: '품질관리 Specialist', location: 'Dublin, GA', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Hwashin America - 품질관리 Specialist'), note: '2년 이상 관련 경력 필요', country: 'usa', emailOnly: true },
+      { category: '이공계', company: 'Hwashin America', role: '생산관리 Specialist', location: 'Dublin, GA', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Hwashin America - 생산관리 Specialist'), note: '3년 이상 관련 경력 필요', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'Hwashin America', role: '물류관리 Specialist', location: 'Dublin, GA', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Hwashin America - 물류관리 Specialist'), note: '3년 이상 관련 경력 필요', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'Hana Bank USA', role: 'Underwriter', location: 'Fort Lee, NJ', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Hana Bank USA - Underwriter'), note: 'OPT 지원 가능', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'Hana Bank USA', role: 'Universal Banker', location: 'Fort Lee, NJ', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Hana Bank USA - Universal Banker'), note: 'OPT 지원 가능', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'Give Chances', role: '온라인 영어강사/청소년 리더십 프로그램 staff', location: 'Palisade Park, NJ', employment: 'Part-time', empType: 'parttime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Give Chances - 온라인 영어강사/청소년 리더십 프로그램 staff'), note: 'CPT, OPT 지원 가능, 포지션에 따라 Remote 근무 가능', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'BuildBlock', role: '미국 부동산 디벨로퍼', location: 'NY / LA (NY, CA)', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] BuildBlock - 미국 부동산 디벨로퍼'), note: 'N/A', country: 'usa', emailOnly: true },
+      { category: '이공계', company: 'BuildBlock', role: '건축 설계', location: 'NY / LA (NY, CA)', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] BuildBlock - 건축 설계'), note: 'N/A', country: 'usa', emailOnly: true },
+      { category: '이공계', company: 'BuildBlock', role: 'EPC Plant개발 프로젝트 매니저', location: 'Commerce, GA / Houston, TX', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] BuildBlock - EPC Plant개발 프로젝트 매니저'), note: 'N/A', country: 'usa', emailOnly: true },
+      { category: '이공계', company: 'Ajin Georgia', role: 'Quality Control Specialist', location: 'Register, GA', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: 'ASAP', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Ajin Georgia - Quality Control Specialist'), note: 'ASAP', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'Ajin Georgia', role: 'Development Specialist', location: 'Register, GA', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Ajin Georgia - Development Specialist'), note: 'N/A', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'Ajin Georgia', role: 'Sales specialist', location: 'Register, GA', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: '현재 지원 가능 (Apply now)', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Ajin Georgia - Sales specialist'), note: 'N/A', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'Ajin Georgia', role: 'Purchasing LP Specialist', location: 'Register, GA', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: 'ASAP', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Ajin Georgia - Purchasing LP Specialist'), note: 'ASAP', country: 'usa', emailOnly: true },
+      { category: '제약·바이오', company: '유한양행', role: '신입인턴사원 채용', location: '공고에서 확인', employment: '인턴', empType: 'internship', posted: '2026-10-12 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://inthiswork.com/archives/404757', note: 'N/A', country: 'korea', emailOnly: false },
+      { category: '문과·경상', company: 'KT', role: '신입사원 공개채용', location: '공고에서 확인', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://inthiswork.com/archives/404773', note: 'N/A', country: 'korea', emailOnly: false },
+      { category: '문과·경상', company: '오뚜기', role: '2026년 하반기 대졸신입사원 및 외국인유학생', location: '공고에서 확인', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://m.jobkorea.co.kr/Recruit/GI_Read/50081150?sc=640', note: '외국인 유학생 지원 가능', country: 'korea', emailOnly: false },
+      { category: '문과·경상', company: '월드클래스에듀케이션', role: '취업강사 모집 - 외국계 or 해외취업(국제기구 등)', location: '공고에서 확인', employment: '공고에서 확인', empType: 'other', posted: '2026-10-12 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://m.jobkorea.co.kr/Recruit/GI_Read/50039557?sc=640', note: '외국계 또는 해외취업(국제기구 등) 취업강사 모집', country: 'korea', emailOnly: false },
+      { category: '이공계', company: '코오롱인더스트리', role: '외국인유학생 채용전환형 인턴', location: '공고에서 확인', employment: '채용전환형 인턴', empType: 'internship', posted: '2026-10-12 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://inthiswork.com/archives/403765', note: '외국인 유학생 대상 채용전환형 인턴', country: 'korea', emailOnly: false },
+      { category: '문과·경상', company: 'Nongshim USA', role: 'HR Associate', location: '공고에서 확인', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: 'ASAP', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Nongshim USA - HR Associate'), detailLink: 'https://docs.google.com/document/d/1WgpgCdd5w4aNjULolkPthvdr54YbvOW_dY-X2LcG_nk/edit', note: '긴급 채용, Full-time 근무 가능자 우선 고려', country: 'usa', emailOnly: true },
+      { category: '문과·경상', company: 'Hyundai Corporation', role: 'Operations', location: '공고에서 확인', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: 'ASAP', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] Hyundai Corporation - Operations'), detailLink: 'https://docs.google.com/document/d/1J5GMSEhwFLAq8Gu15DMM9s7pWMPcsTrWXSchUjiKxnY/edit', note: '긴급 채용, Full-time 근무 가능자 우선 고려', country: 'usa', emailOnly: true },
+      { category: 'IT', company: 'BSG America', role: 'SAP Consultant', location: '공고에서 확인', employment: '정규직', empType: 'fulltime', posted: '2026-10-12 확인', deadline: '이메일로 지원', status: 'ASAP', link: 'mailto:jungmin.an@kotra.or.kr?subject=' + encodeURIComponent('[KOJOBS 지원] BSG America - SAP Consultant'), detailLink: 'https://www.worldjob.or.kr/advnc/epmtLink.do?joCrtfcNo=E20260714001&joCrtfcDsp=1&joCrtfcDspSn=1&menuId=1000005782', note: '긴급 채용, Full-time 근무 가능자 우선 고려. 월드잡플러스가 아닌 KOTRA 뉴욕 K-Move 담당자 이메일로 직접 이력서 제출', country: 'usa', emailOnly: true },
+
+      { category: '문과·경상', company: '지멘스', role: '인사부 업무지원 인턴', location: '공고에서 확인', employment: '인턴', empType: 'internship', posted: '2026-10-19 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://inthiswork.com/archives/408109', note: 'N/A', country: 'korea', emailOnly: false },
+      { category: '이공계', company: '에이피알', role: 'R&D 인턴사원 채용', location: '공고에서 확인', employment: '인턴', empType: 'internship', posted: '2026-10-19 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://inthiswork.com/archives/399194', note: 'N/A', country: 'korea', emailOnly: false },
+      { category: 'IT', company: '카카오게임즈', role: '게임 운영 인턴 채용', location: '공고에서 확인', employment: '인턴', empType: 'internship', posted: '2026-10-19 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://inthiswork.com/archives/408114', note: 'N/A', country: 'korea', emailOnly: false },
+      { category: '문과·경상', company: '카카오모빌리티', role: 'T충전사업파트 업무 보조', location: '공고에서 확인', employment: '공고에서 확인', empType: 'other', posted: '2026-10-19 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://inthiswork.com/archives/408029', note: 'N/A', country: 'korea', emailOnly: false },
+      { category: '이공계', company: 'LS메탈', role: '채용연계형 인턴 채용', location: '공고에서 확인', employment: '채용연계형 인턴', empType: 'internship', posted: '2026-10-19 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://m.jobkorea.co.kr/Recruit/GI_Read/50157006?sc=640', note: 'N/A', country: 'korea', emailOnly: false },
+  
+      { category: '디자인', company: '셀리맥스', role: 'BX 콘텐츠 디자이너 파트타이머', location: '공고에서 확인', employment: 'Part-time', empType: 'parttime', posted: '2026-10-26 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://inthiswork.com/archives/410230', note: 'N/A', country: 'korea', emailOnly: false },
+      { category: 'IT', company: '넥슨코리아', role: '[AI본부] 웹 프론트엔드 엔지니어 (인턴)', location: '공고에서 확인', employment: '인턴', empType: 'internship', posted: '2026-10-26 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://inthiswork.com/archives/409912', note: 'N/A', country: 'korea', emailOnly: false },
+      { category: '문과·경상', company: '기아', role: '[26년 하반기 전환형 인턴] 국내사업 – 판매/마케팅/상품/경영지원/서비스기술', location: '공고에서 확인', employment: '전환형 인턴', empType: 'internship', posted: '2026-10-26 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://inthiswork.com/archives/409903', note: '판매/마케팅/상품/경영지원/서비스기술', country: 'korea', emailOnly: false },
+      { category: '문과·경상', company: '카카오뱅크', role: '금융거래정보제공 업무 담당자 (채용연계형 인턴)', location: '공고에서 확인', employment: '채용연계형 인턴', empType: 'internship', posted: '2026-10-26 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://inthiswork.com/archives/409639', note: 'N/A', country: 'korea', emailOnly: false },
+      { category: '문과·경상', company: '보스반도체', role: '신입 및 경력 채용 (다양한 직무)', location: '공고에서 확인', employment: '공고에서 확인', empType: 'other', posted: '2026-10-26 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'https://www.bos-semi.com/careers-southkorea', note: '다양한 직무 신입 및 경력 채용', country: 'korea', emailOnly: false },
+      { category: '문과·경상', company: 'POSCO AAPC', role: 'Account Coordinator', location: 'Alabama', employment: '정규직', empType: 'fulltime', posted: '2026-10-26 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'http://heyk.us/s/c86s041q', note: '신입 지원 가능, 채용공고상 비자 스폰서십 가능성 안내. 구체적인 비자 유형 및 지원 조건은 공고에서 확인', country: 'usa', emailOnly: false },
+      { category: '문과·경상', company: 'COWAY USA', role: '영업기획·운영', location: 'New Jersey', employment: '정규직', empType: 'fulltime', posted: '2026-10-26 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'http://heyk.us/s/c86s041q', note: '신입 지원 가능, 채용공고상 비자 스폰서십 가능성 안내. 구체적인 비자 유형 및 지원 조건은 공고에서 확인', country: 'usa', emailOnly: false },
+      { category: '문과·경상', company: 'HTNS AMERICA', role: '해상·항공 수출입 Operation', location: 'Illinois', employment: '정규직', empType: 'fulltime', posted: '2026-10-26 확인', deadline: '공고에서 확인', status: '현재 지원 가능 (Open)', link: 'http://heyk.us/s/c86s041q', note: '신입 지원 가능, 채용공고상 비자 스폰서십 가능성 안내. 구체적인 비자 유형 및 지원 조건은 공고에서 확인', country: 'usa', emailOnly: false },
+      
+      { category: 'IT', company: 'Arm', role: 'GPU Software Applications Engineer Intern', location: 'Seoul, South Korea', employment: '인턴 (3개월)', empType: 'internship', posted: '2026-10-19 확인', deadline: '채용 시 마감 (선착순 검토)', status: '현재 지원 가능 (Apply now)', link: 'https://careers.arm.com/job/seoul/gpu-software-applications-engineer-intern-3-months/33099/102148485392',note: '2027 Summer Internship (6~8월). C/C++ 프로그래밍 경험 필수, Computer Graphics/Game Development/Multimedia/Machine Learning 중 하나에 대한 기초 지식 필요. 컴퓨터공학 외 관련 전공도 지원 가능. Python/Linux/Debugging 경험 우대. 학사 이상 재학생 대상이며 인턴십 종료 후 학업 복귀 필요. 비자 스폰서십 미제공, 한국 근무 자격 필요.', country: 'korea', emailOnly: false},
+      { category: '문과·경상', company: 'BlackRock', role: '2027 Summer Internship Program – APAC (Seoul)', location: 'Seoul, South Korea', employment: '여름 인턴', empType: 'internship', posted: '2026-11-01 확인', deadline: '2026-11-29', status: '지원 접수 중', link: 'https://inthiswork.com/archives/413945', note: '2027 여름 인턴십. 학사·석사 졸업 전년도 학생 대상. 최대 2개 직무 지원 가능. 서울 마감: 2026년 11월 29일 23:55 현지시간.', country: 'korea', emailOnly: false },
+      { category: '문과·경상', company: 'Citi', role: '2027 Investment Banking Summer Analyst', location: 'South Korea', employment: '여름 인턴 (10주)', empType: 'internship', posted: '2026-11-01 확인', deadline: '공고에서 확인', status: '지원 페이지에서 모집 상태 확인', link: 'https://inthiswork.com/archives/410184', note: '투자은행 부문 인턴십. 기업·산업 리서치, 재무정보 분석 및 거래 지원. 전공 무관. 상세 지원 자격은 공식 공고에서 확인.', country: 'korea', emailOnly: false },
+      { category: '문과·경상', company: 'Citi', role: '2027 Commercial Banking Summer Analyst', location: 'South Korea', employment: '여름 인턴 (10주)', empType: 'internship', posted: '2026-11-01 확인', deadline: '2026-10-30', status: '마감 (공고상 마감일 경과)', link: 'https://inthiswork.com/archives/410193', note: '기업금융 부문 인턴십. 2027년 12월~2028년 6월 학사 졸업 예정자 대상. 한국어·영어 능통 및 한국 근무 자격 필요.', country: 'korea', emailOnly: false },
+      { category: '문과·경상', company: 'Goldman Sachs', role: '2027 FICC and Equities, Sales and Trading – Summer Analyst', location: 'Seoul, South Korea', employment: '여름 인턴 (9~10주)', empType: 'internship', posted: '2026-11-01 확인', deadline: '공고에서 확인', status: '지원 페이지에서 모집 상태 확인', link: 'https://inthiswork.com/archives/390840', note: '학부·대학원 재학생 대상 세일즈·트레이딩 인턴십. 채권·주식·외환·원자재 등 금융상품 관련 업무. 채용 연도별 최대 4개 사업부·지역 조합 지원 가능.', country: 'korea', emailOnly: false },
+    
+      { category: '문과·경상', company: '롯데그룹', role: '2027년 외국인 유학생 채용 연계형 Winter Internship', location: '공고에서 확인', employment: '채용연계형 인턴', empType: 'internship', posted: '2026-11-08 확인', deadline: '공고에서 확인', status: '지원 페이지에서 모집 상태 확인', link: 'https://inthiswork.com/archives/416711', note: '외국인 유학생 대상 겨울 채용연계형 인턴십. 계열사별 모집 직무, 지원 자격 및 근무 기간은 공고에서 확인.', country: 'korea', emailOnly: false },
+      { category: '문과·경상', company: 'kt cs', role: '2026년 대졸 신입사원 채용', location: '공고에서 확인', employment: '공고에서 확인', empType: 'other', posted: '2026-11-08 확인', deadline: '공고에서 확인', status: '지원 페이지에서 모집 상태 확인', link: 'https://inthiswork.com/archives/416274', note: '대졸 신입사원 모집. 세부 모집 분야, 고용형태, 지원 자격 및 접수 마감일은 공고에서 확인.', country: 'korea', emailOnly: false },
+      { category: '문과·경상', company: '삼화콘덴서공업', role: '기획팀 외 5개 부문 신입/경력사원 채용', location: '공고에서 확인', employment: '공고에서 확인', empType: 'other', posted: '2026-11-08 확인', deadline: '2026-11-08', status: '마감 또는 비공개', link: 'https://inthiswork.com/archives/416407', note: '원문에 마감 또는 비공개로 표시된 공고. 기획팀 외 5개 부문 신입·경력 모집. 공고상 접수 마감: 2026년 11월 8일 23:59.', country: 'korea', emailOnly: false },
+      { category: '문과·경상', company: '스마트로', role: '2026년 하반기 신입/경력사원 채용 (영업/재무)', location: '공고에서 확인', employment: '공고에서 확인', empType: 'other', posted: '2026-11-08 확인', deadline: '2026-11-12', status: '지원 페이지에서 모집 상태 확인', link: 'https://inthiswork.com/archives/416384', note: '영업·재무 부문 신입 및 경력사원 모집. 접수 마감: 2026년 11월 12일 23:50. 상세 지원 자격과 고용형태는 공고에서 확인.', country: 'korea', emailOnly: false },
+      { category: '문과·경상', company: 'CJ ENM', role: '커머스부문 패션 AMD 신입 수시채용', location: '공고에서 확인', employment: '계약직', empType: 'contract', posted: '2026-11-08 확인', deadline: '2026-11-12', status: '지원 페이지에서 모집 상태 확인', link: 'https://inthiswork.com/archives/416428', note: '커머스부문 패션 AMD 계약직 신입 모집. 접수 기간: 2026년 11월 5일~11월 12일. 상세 업무 및 지원 자격은 공고에서 확인.', country: 'korea', emailOnly: false },
+      { category: 'IT', company: 'Kumho Tire USA', role: 'IT Systems and Support Specialist', location: 'Atlanta Metropolitan Area, GA', employment: '정규직', empType: 'fulltime', posted: '2026-11-08 확인', deadline: '공고에서 확인', status: '지원 페이지에서 모집 상태 확인', link: 'https://www.linkedin.com/jobs/view/4479040492/', note: 'Microsoft 365·Windows·사용자 계정·네트워크 지원 및 CRM·EDI 운영 업무. 업무 수행 수준의 한국어·영어 필수. 관련 경력 1~3년 우대. AI·머신러닝 개발 경험은 필수가 아니며 LinkedIn으로 이력서 제출.', country: 'usa', emailOnly: false },
+    ];
+
+    const categoryOrder = ["제약·바이오", "디자인", "이공계", "문과·경상", "IT"];
+
+    const categoryDot = {
+      "제약·바이오": "#4a7c6f",
+      "디자인": "#b5566f",
+      "이공계": "#3d6ea5",
+      "문과·경상": "#7a5ea8",
+      "IT": "#c8a35d"
+    };
+
+    const empTypeLabels = { all: "전체", fulltime: "정규직 / 신입", internship: "인턴", contract: "계약직", parttime: "파트타임", other: "기타" };
+    const categoryLabels = { all: "전체", "제약·바이오": "제약·바이오", "디자인": "디자인", "이공계": "이공계", "문과·경상": "문과·경상", "IT": "IT" };
+
+    let activeCountry = "all";
+    let activeFilters = { category: "all", empType: "all", sort: "default" };
+    let searchTerm = "";
+
+    const jobsContainer = document.getElementById("jobsContainer");
+    const jobsEmptyState = document.getElementById("jobsEmptyState");
+    const jobsResultsCount = document.getElementById("jobsResultsCount");
+
+    function parseDate(str) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return new Date(str + "T00:00:00");
+      return null;
+    }
+
+    // 마감일이 실제 날짜(YYYY-MM-DD)로 입력된 공고만 자동으로 만료 여부를 판단할 수 있어요.
+    // "공고에서 확인" 같은 텍스트로는 자동 삭제가 불가능하니, 나중에 공고를 추가할 때는
+    // 가능하면 마감일을 정확한 날짜(YYYY-MM-DD)로 입력해주세요.
+    function isExpired(deadline) {
+      const d = parseDate(deadline);
+      if (!d) return false;
+      const todayStart = new Date();
+      todayStart.setHours(0, 0, 0, 0);
+      return d < todayStart;
+    }
+
+    function deadlineBadge(deadline) {
+      const d = parseDate(deadline);
+      if (!d) {
+        return '<span class="job-deadline-badge badge-neutral">' + deadline + '</span>';
+      }
+      const now = new Date();
+      const daysLeft = Math.ceil((d - now) / (1000 * 60 * 60 * 24));
+      if (daysLeft < 0) {
+        return '<span class="job-deadline-badge badge-closed">마감</span>';
+      }
+      if (daysLeft <= 10) {
+        return '<span class="job-deadline-badge badge-urgent">마감임박 · D-' + daysLeft + '</span>';
+      }
+      return '<span class="job-deadline-badge badge-open">' + deadline + ' 마감</span>';
+    }
+
+    function matchesSearch(j, term) {
+      if (!term) return true;
+      const haystack = (j.company + " " + j.role + " " + j.note).toLowerCase();
+      return haystack.includes(term.toLowerCase());
+    }
+
+    function sortJobs(list) {
+      if (activeFilters.sort !== "deadline") return list;
+      return [...list].sort((a, b) => {
+        const da = parseDate(a.deadline);
+        const db = parseDate(b.deadline);
+        if (da && db) return da - db;
+        if (da && !db) return -1;
+        if (!da && db) return 1;
+        return 0;
+      });
+    }
+
+    function renderJobs() {
+      // 마감일이 지난 공고는 자동으로 목록에서 제외돼요 (실제 날짜가 입력된 공고만 해당)
+      const activeJobs = jobsData.filter((j) => !isExpired(j.deadline));
+
+      let filtered = activeJobs.filter((j) => {
+        if (activeCountry !== "all" && j.country !== activeCountry) return false;
+        if (activeFilters.category !== "all" && j.category !== activeFilters.category) return false;
+        if (activeFilters.empType !== "all" && j.empType !== activeFilters.empType) return false;
+        if (!matchesSearch(j, searchTerm)) return false;
+        return true;
+      });
+
+      jobsResultsCount.textContent = filtered.length === activeJobs.length
+        ? "전체 " + activeJobs.length + "건의 채용공고를 확인해보세요."
+        : filtered.length + "건의 공고를 찾았어요. (전체 " + activeJobs.length + "건)";
+
+      jobsContainer.innerHTML = "";
+      jobsEmptyState.style.display = filtered.length === 0 ? "block" : "none";
+
+      categoryOrder.forEach((cat) => {
+        const catJobs = sortJobs(filtered.filter((j) => j.category === cat));
+        if (catJobs.length === 0) return;
+
+        const section = document.createElement("div");
+        section.className = "job-category-section";
+
+        const header = document.createElement("div");
+        header.className = "job-category-header";
+        header.innerHTML =
+          '<span class="job-category-dot" style="background-color:' + categoryDot[cat] + '"></span>' +
+          '<h3>' + cat + '</h3>' +
+          '<span class="job-category-count">' + catJobs.length + '건</span>';
+        section.appendChild(header);
+
+        const grid = document.createElement("div");
+        grid.className = "job-grid";
+
+        catJobs.forEach((j) => {
+          const idx = jobsData.indexOf(j);
+          const card = document.createElement("div");
+          card.className = "job-card";
+
+          const countryFlag = j.country === "usa" ? "🇺🇸" : "🇰🇷";
+
+          card.innerHTML =
+            '<div class="job-card-top">' +
+              '<span class="job-company">' + countryFlag + ' ' + j.company + '</span>' +
+              deadlineBadge(j.deadline) +
+            '</div>' +
+            '<h4 class="job-role">' + j.role + '</h4>' +
+            '<div class="job-meta-row">' +
+              '<span>📍 ' + j.location + '</span>' +
+              '<span>🧳 ' + j.employment + '</span>' +
+            '</div>' +
+            '<p class="job-note">' + j.note + '</p>' +
+            '<div class="job-status-row"><span class="job-status-badge' + (j.status === "ASAP" ? ' asap' : '') + '">' + j.status + '</span></div>' +
+            '<div class="alumni-actions">' +
+              '<a href="' + j.link + '" target="_blank" rel="noopener noreferrer" class="alumni-btn alumni-btn-gold">지원하기</a>' +
+              (Object.prototype.hasOwnProperty.call(j, 'detailLink')
+                ? '<a href="' + j.detailLink + '" class="alumni-btn alumni-btn-outline">상세정보</a>'
+                : '<button class="alumni-btn alumni-btn-outline" onclick="openReferralModal(' + idx + ')">선배/지인 문의하기</button>') +
+            '</div>';
+
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        jobsContainer.appendChild(section);
+      });
+    }
+
+    /* ---- Country tabs ---- */
+
+    document.getElementById("countryTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-country]");
+      if (!btn) return;
+      activeCountry = btn.getAttribute("data-country");
+      document.querySelectorAll("#countryTabs .filter-tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderJobs();
+    });
+
+    /* ---- Dropdown filters ---- */
+
+    document.querySelectorAll(".alumni-filters .filter-group").forEach((group) => {
+      group.addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest("[data-toggle-group]");
+        const optionBtn = e.target.closest(".filter-dropdown-menu button");
+
+        if (optionBtn) {
+          const filterType = optionBtn.getAttribute("data-filter-type");
+          const value = optionBtn.getAttribute("data-value");
+
+          activeFilters[filterType] = value;
+
+          group.querySelectorAll(".filter-dropdown-menu button").forEach((b) => b.classList.remove("active"));
+          optionBtn.classList.add("active");
+
+          const mainBtn = group.querySelector("[data-toggle-group]");
+          if (filterType === "category") {
+            mainBtn.textContent = (value === "all" ? "분야" : categoryLabels[value]) + " ▾";
+          } else if (filterType === "empType") {
+            mainBtn.textContent = (value === "all" ? "고용형태" : empTypeLabels[value]) + " ▾";
+          } else if (filterType === "sort") {
+            mainBtn.textContent = (value === "default" ? "정렬" : "마감임박순") + " ▾";
+          }
+
+          group.classList.remove("open");
+          renderJobs();
+          return;
+        }
+
+        if (toggleBtn) {
+          group.classList.toggle("open");
+        }
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".filter-group")) {
+        document.querySelectorAll(".filter-group.open").forEach((g) => g.classList.remove("open"));
+      }
+    });
+
+    document.getElementById("jobSearch").addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim();
+      renderJobs();
+    });
+
+    /* ---- Ask KOJOBS network modal ---- */
+
+    function openReferralModal(index) {
+      const j = jobsData[index];
+
+      document.getElementById("referralCompany").textContent = j.company;
+      document.getElementById("referralRole").textContent = j.role;
+
+      const template =
+        "안녕하세요! " + j.company + "의 '" + j.role + "' 공고에 지원하려고 하는데, " +
+        "혹시 관련해서 조언 주실 수 있는 코잡스 선배님이나 멤버가 계실까요? " +
+        "간단한 팁이라도 나눠주시면 정말 감사하겠습니다!";
+
+      document.getElementById("referralMessage").textContent = template;
+      document.getElementById("referralOverlay").classList.add("show");
+    }
+
+    function closeReferralModal() {
+      document.getElementById("referralOverlay").classList.remove("show");
+    }
+
+    function copyReferralMessage() {
+      const text = document.getElementById("referralMessage").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("referralCopyBtn");
+        const original = btn.textContent;
+        btn.textContent = "복사 완료!";
+        setTimeout(() => { btn.textContent = original; }, 2000);
+      });
+    }
+
+    document.getElementById("referralOverlay").addEventListener("click", function (e) {
+      if (e.target === this) closeReferralModal();
+    });
+
+    /* ---- Initial render ---- */
+    renderJobs();
+
+    /* ---- Fade up scroll animation ---- */
+    (function () {
+      const fadeEls = document.querySelectorAll(".fade-up");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("show");
+        });
+      }, { threshold: 0.1 });
+
+      fadeEls.forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
+
+<script src="js/script.js"></script>

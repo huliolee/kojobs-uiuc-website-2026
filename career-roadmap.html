@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notice | KOJOBS UIUC</title>
+
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+
+<body>
+
+  <main class="site-container notice-page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <a href="index.html" class="logo-wrap">
+        <img src="images/kojobs_logo.png" alt="KOJOBS Logo" />
+        <h1>KOJOBS UIUC</h1>
+      </a>
+
+      <nav class="nav">
+
+        <a href="index.html">Home</a>
+
+        <div class="nav-dropdown">
+          <a href="about.html" class="nav-main-link">About</a>
+
+          <div class="dropdown-menu">
+            <a href="about.html">About KOJOBS</a>
+            <a href="career-roadmap.html">Career Roadmap</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <a href="notice.html" class="nav-main-link">Notice</a>
+
+          <div class="dropdown-menu">
+            <a href="notice.html">Events</a>
+            <a href="job-posting.html">Job Posting</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <a href="team.html" class="nav-main-link">Team</a>
+
+          <div class="dropdown-menu">
+            <a href="team.html">Executive Board</a>
+            <a href="alumni-network.html">Alumni Network</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <a href="contact.html" class="nav-main-link">Contact</a>
+
+          <div class="dropdown-menu">
+            <a href="contact.html">Contact</a>
+            <a href="partnership.html">Partnership</a>
+          </div>
+        </div>  
+
+        <a href="#"
+          class="apply-btn"
+          onclick="openApplicationClosedPopup(event)">
+          Apply Now
+        </a>
+      </nav>
+    </header>
+
+    <!-- PAGE INTRO -->
+    <section class="fade-up" style="padding: 60px 58px 0 58px; text-align:center;">
+      <h1 style="font-size:44px; font-weight:900; color:var(--navy); margin-bottom:14px;">Career Roadmap</h1>
+      <p style="font-size:18px; color:#4a4a4a; font-weight:600;">전공/직무별로 학년마다 무엇을 준비해야 하는지 확인해보세요.</p>
+    </section>
+
+    <!-- FILTER TABS -->
+    <section class="filter-section fade-up">
+      <div class="filter-tabs" id="filterTabs">
+
+        <button class="filter-tab-btn active" data-track="all">All</button>
+
+        <div class="filter-group">
+          <button class="filter-tab-btn" data-toggle-group>Business ▾</button>
+          <div class="filter-dropdown-menu">
+            <button data-track="accounting">Accounting</button>
+            <button data-track="finance">Finance</button>
+            <button data-track="marketing">Marketing</button>
+            <button data-track="supplychain">Supply Chain / Operations</button>
+            <button data-track="businessanalytics">Business Analytics</button>
+            <button data-track="management">Management / Strategy</button>
+            <button data-track="consulting">Consulting</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <button class="filter-tab-btn" data-toggle-group>Engineering ▾</button>
+          <div class="filter-dropdown-menu">
+            <button data-track="mechanical">Mechanical Engineering</button>
+            <button data-track="electrical">Electrical Engineering</button>
+            <button data-track="computereng">Computer Engineering</button>
+            <button data-track="industrial">Industrial Engineering</button>
+            <button data-track="civil">Civil Engineering</button>
+            <button data-track="aerospace">Aerospace Engineering</button>
+            <button data-track="chemical">Chemical Engineering</button>
+            <button data-track="materials">Materials Science and Engineering</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <button class="filter-tab-btn" data-toggle-group>CS ▾</button>
+          <div class="filter-dropdown-menu">
+            <button data-track="cs">Computer Science</button>
+            <button data-track="software">Software Engineering</button>
+            <button data-track="datascience">Data Science</button>
+            <button data-track="csecon">CS + Economics</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <button class="filter-tab-btn" data-toggle-group>STEM ▾</button>
+          <div class="filter-dropdown-menu">
+            <button data-track="statistics">Statistics</button>
+            <button data-track="information">Information Sciences</button>
+            <button data-track="math">Math / Applied Math</button>
+            <button data-track="premed">Pre-Med / Biology</button>
+            <button data-track="actuarial">Actuarial Science</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <button class="filter-tab-btn" data-toggle-group>Social Science ▾</button>
+          <div class="filter-dropdown-menu">
+            <button data-track="economics">Economics</button>
+            <button data-track="psychology">Psychology</button>
+            <button data-track="prelaw">Political Science / Pre-Law</button>
+            <button data-track="communication">Communication / Advertising</button>
+          </div>
+        </div>
+
+        </div>
+    </section>
+
+    <!-- ROADMAP GRID -->
+    <section class="roadmap-section fade-up">
+      <p class="roadmap-track-label" id="trackLabel">현재 보고 있는 트랙: <span>All</span></p>
+
+      <div class="roadmap-grid" id="roadmapGrid">
+        <!-- year cards are rendered here by JS -->
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer fade-up">
+      <h3>University of Illinois at Urbana-Champaign</h3>
+      <h3>Korean Career Community KOJOBS</h3>
+      <h3>Contact: kojobsillinois@gmail.com</h3>
+    </footer>
+
+  </main>
+
+  <!-- ACTIVITY TIP POPUP -->
+  <div class="popup-overlay" id="tipPopupOverlay">
+    <div class="popup-box">
+      <button class="popup-close" onclick="closeTipPopup()">×</button>
+
+      <h2 id="tipPopupTitle">Activity Tip</h2>
+      <p id="tipPopupDescription">Details</p>
+
+      <a href="#" id="tipPopupLink" class="popup-apply-btn" target="_blank" rel="noopener noreferrer">선배 인터뷰 보기</a>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+
+  <script>
+  /* =========================================================
+     CAREER ROADMAP DATA
+     Each track has 4 year cards.
+  ========================================================= */
+
+  function yearCard(milestone, study, skill, activity, tip, link) {
+    return {
+      milestone: milestone,
+      tasks: [
+        { type: "학업", text: study },
+        { type: "역량", text: skill },
+        {
+          type: "활동",
+          text: activity,
+          tip: tip,
+          link: link
+        }
+      ]
+    };
+  }
+
+  function makeRoadmap(trackName, y1, y2, y3, y4) {
+    return [
+      yearCard(
+        "1st Year: " + y1.title,
+        y1.study,
+        y1.skill,
+        y1.activity,
+        trackName + " 트랙은 1학년 때 기초 과목과 관심 분야 탐색이 중요해요. KOJOBS 이벤트를 통해 선배들의 실제 경험을 들어보세요."
+      ),
+      yearCard(
+        "2nd Year: " + y2.title,
+        y2.study,
+        y2.skill,
+        y2.activity,
+        trackName + " 트랙은 2학년부터 실무 역량과 프로젝트 경험을 쌓으면 좋아요. 운영진 활동이나 교내 프로젝트를 적극 활용해보세요."
+      ),
+      yearCard(
+        "3rd Year: " + y3.title,
+        y3.study,
+        y3.skill,
+        y3.activity,
+        trackName + " 트랙은 3학년 때 인턴십과 네트워킹이 매우 중요해요. 기업 세션과 job posting을 자주 확인해보세요."
+      ),
+      yearCard(
+        "4th Year: " + y4.title,
+        y4.study,
+        y4.skill,
+        y4.activity,
+        trackName + " 트랙은 4학년 때 정규직 지원, 오퍼 비교, 커피챗을 통해 최종 진로를 정리하는 시기예요."
+      )
+    ];
+  }
+
+  const roadmapData = {
+    all: [
+      yearCard(
+        "1st Year: 탐색과 적응",
+        "전공 기초 과목 및 교양 수강, GPA 관리 습관 만들기",
+        "관심 분야 리서치, LinkedIn 만들기, 기본 이력서 초안 작성",
+        "KOJOBS 및 교내 커리어 프로그램 참여",
+        "1학년은 다양한 분야를 탐색하는 시기예요. 부담 없이 여러 이벤트에 참여하면서 관심 분야를 찾아보세요."
+      ),
+      yearCard(
+        "2nd Year: 기초 다지기 및 실무 역량 강화",
+        "핵심 전공 과목 수강 및 GPA 관리",
+        "Excel, Python, SQL, PowerPoint 등 기본 실무 툴 학습",
+        "KOJOBS 운영진 활동, 프로젝트, 동아리 참여",
+        "2학년은 이력서에 쓸 수 있는 경험을 만들기 좋은 시기예요. 작은 프로젝트라도 정리해두면 도움이 됩니다."
+      ),
+      yearCard(
+        "3rd Year: 실전 인턴 및 네트워킹",
+        "심화 전공 과목 및 관련 부전공/선택 과목 이수",
+        "인턴십 지원, 인터뷰 준비, 실무 툴 숙련도 향상",
+        "기업 세션, 네트워킹 이벤트, 선배 커피챗 적극 참여",
+        "3학년은 인턴십이 가장 중요한 해예요. KOJOBS 기업 세션에서 현직자와 연결될 기회를 잡아보세요."
+      ),
+      yearCard(
+        "4th Year: 정규직 전환 및 취업 마무리",
+        "졸업 요건 점검 및 남은 학점 이수",
+        "이력서/커버레터 최종 점검, 모의 면접, 오퍼 비교",
+        "정규직 채용 지원 및 선배 커피챗 신청",
+        "졸업 전에는 정규직 전환과 오퍼 비교가 중요해요. KOJOBS 동문 네트워크를 활용해보세요."
+      )
+    ],
+
+    accounting: makeRoadmap("Accounting",
+      {
+        title: "회계 기초 다지기",
+        study: "Financial Accounting, Managerial Accounting 등 기초 과목 수강",
+        skill: "Excel 함수, 피벗테이블, 기본 재무제표 읽기 연습",
+        activity: "Accounting / Big 4 관련 KOJOBS 세션 참여"
+      },
+      {
+        title: "전공 심화 및 CPA 로드맵 설계",
+        study: "Intermediate Accounting, Cost Accounting 수강",
+        skill: "CPA 150학점 요건 확인 및 시험 계획 세우기",
+        activity: "Big 4 인포세션, 회계 커리어 워크숍 참여"
+      },
+      {
+        title: "Audit / Tax 인턴십 준비",
+        study: "Auditing, Tax, Advanced Accounting 수강",
+        skill: "Audit/Tax 인턴십 지원, 행동면접 답변 준비",
+        activity: "회계법인 선배 커피챗 및 모의 면접 스터디"
+      },
+      {
+        title: "CPA 준비 및 정규직 전환",
+        study: "졸업 요건 및 CPA 학점 최종 점검",
+        skill: "CPA 시험 스케줄 관리, 오퍼 비교, 입사 준비",
+        activity: "Return Offer 검토 및 회계법인 동문 멘토링"
+      }
+    ),
+
+    finance: makeRoadmap("Finance",
+      {
+        title: "금융 기초 이해",
+        study: "Principles of Finance, Economics, Accounting 기초 수강",
+        skill: "Excel, 금융 뉴스, 시장 지표 읽는 습관 만들기",
+        activity: "Finance 세션 및 투자 동아리 탐색"
+      },
+      {
+        title: "밸류에이션 및 모델링 학습",
+        study: "Corporate Finance, Investments 수강",
+        skill: "DCF, Comparable Company, Pitch Deck 기초 학습",
+        activity: "투자 동아리, KOJOBS 네트워킹 나이트 참여"
+      },
+      {
+        title: "IB / AM 인턴십 준비",
+        study: "Financial Modeling, Fixed Income 등 심화 과목",
+        skill: "Technical interview, stock pitch, market update 준비",
+        activity: "금융권 동문 커피챗 및 리퍼럴 요청"
+      },
+      {
+        title: "정규직 전환 및 자격증 검토",
+        study: "졸업 요건 점검 및 심화 선택 과목 마무리",
+        skill: "CFA Level 1 검토, 오퍼 비교, 면접 최종 준비",
+        activity: "Finance 선배 멘토링 및 full-time 지원"
+      }
+    ),
+
+    marketing: makeRoadmap("Marketing",
+      {
+        title: "브랜드와 소비자 이해",
+        study: "Marketing, Consumer Behavior 기초 과목 수강",
+        skill: "Canva, Google Analytics, Instagram 분석 기초 익히기",
+        activity: "KOJOBS PR/Marketing 활동 참여"
+      },
+      {
+        title: "콘텐츠와 데이터 경험 쌓기",
+        study: "Digital Marketing, Advertising 관련 과목 수강",
+        skill: "SNS 콘텐츠 제작, 캠페인 분석, 간단한 KPI 리포트 작성",
+        activity: "이벤트 홍보, 브랜드 콘텐츠 프로젝트 참여"
+      },
+      {
+        title: "마케팅 인턴십 준비",
+        study: "Marketing Analytics, Brand Strategy 심화 과목",
+        skill: "포트폴리오, 캠페인 case study, behavioral interview 준비",
+        activity: "브랜드/에이전시 인턴십 지원 및 커피챗"
+      },
+      {
+        title: "브랜드/마케팅 직무 지원",
+        study: "졸업 요건 및 관련 프로젝트 마무리",
+        skill: "포트폴리오 최종 정리, 면접 스토리 정리",
+        activity: "마케팅 직무 선배 멘토링 및 full-time 지원"
+      }
+    ),
+
+    infosystems: makeRoadmap("Information Systems",
+      {
+        title: "비즈니스와 IT 기초",
+        study: "Intro to IS, Business Analytics, Programming 기초 수강",
+        skill: "Excel, SQL, basic Python 개념 익히기",
+        activity: "Tech/business 융합 세션 참여"
+      },
+      {
+        title: "데이터와 시스템 이해",
+        study: "Database, Systems Analysis, Business Process 과목 수강",
+        skill: "SQL, Tableau, ERP/CRM 개념 학습",
+        activity: "프로세스 개선 또는 데이터 프로젝트 참여"
+      },
+      {
+        title: "Business Analyst 인턴십",
+        study: "Data Management, Project Management 관련 과목",
+        skill: "요구사항 분석, dashboard, stakeholder communication 연습",
+        activity: "BA/PM/IT consulting 인턴십 지원"
+      },
+      {
+        title: "BA / PM / IT Consulting 지원",
+        study: "캡스톤 및 졸업 요건 마무리",
+        skill: "프로젝트 포트폴리오 정리, 케이스/behavioral 준비",
+        activity: "현직자 커피챗 및 full-time 지원"
+      }
+    ),
+
+    supplychain: makeRoadmap("Supply Chain / Operations",
+      {
+        title: "운영관리 기초 이해",
+        study: "Operations Management, Statistics 기초 수강",
+        skill: "Excel, process mapping, basic data analysis 익히기",
+        activity: "Operations/Supply Chain 세션 참여"
+      },
+      {
+        title: "물류와 프로세스 분석",
+        study: "Supply Chain, Logistics, Analytics 관련 과목",
+        skill: "Inventory, forecasting, optimization 기초 학습",
+        activity: "케이스 컴피티션 또는 운영 개선 프로젝트 참여"
+      },
+      {
+        title: "SCM / Operations 인턴십",
+        study: "Procurement, Analytics, Process Improvement 심화 과목",
+        skill: "Excel modeling, SQL, dashboard 작성",
+        activity: "제조/리테일/물류 기업 인턴십 지원"
+      },
+      {
+        title: "정규직 전환 및 운영 직무 지원",
+        study: "졸업 요건 및 캡스톤 프로젝트 마무리",
+        skill: "프로세스 개선 사례 정리, 면접 준비",
+        activity: "SCM 선배 커피챗 및 full-time 지원"
+      }
+    ),
+
+    businessanalytics: makeRoadmap("Business Analytics",
+      {
+        title: "분석 기초 다지기",
+        study: "Statistics, Business Analytics, Programming 기초 수강",
+        skill: "Excel, Python, SQL 기초 학습",
+        activity: "데이터/비즈니스 분석 관련 세션 참여"
+      },
+      {
+        title: "데이터 분석 프로젝트",
+        study: "Database, Predictive Analytics, Data Visualization 수강",
+        skill: "Tableau, Python pandas, SQL project 진행",
+        activity: "데이터 프로젝트 또는 케이스 컴피티션 참여"
+      },
+      {
+        title: "Analytics 인턴십 준비",
+        study: "Machine Learning, Analytics Strategy 심화 과목",
+        skill: "case interview, dashboard portfolio, SQL test 준비",
+        activity: "Analytics/BI 인턴십 지원 및 선배 커피챗"
+      },
+      {
+        title: "BI / Data Analyst 직무 지원",
+        study: "캡스톤 프로젝트 및 졸업 요건 마무리",
+        skill: "포트폴리오 최종 정리 및 면접 준비",
+        activity: "동문 네트워크 활용 및 full-time 지원"
+      }
+    ),
+
+    management: makeRoadmap("Management / Strategy",
+      {
+        title: "조직과 전략 기초",
+        study: "Management, Business Communication, Economics 수강",
+        skill: "프레젠테이션, 리서치, 문제정의 연습",
+        activity: "KOJOBS 운영진 또는 프로젝트 팀 참여"
+      },
+      {
+        title: "리더십 경험 만들기",
+        study: "Strategy, Organizational Behavior 관련 과목",
+        skill: "프로젝트 관리, stakeholder communication 연습",
+        activity: "동아리/이벤트 리드 경험 쌓기"
+      },
+      {
+        title: "전략/운영 인턴십",
+        study: "Business Strategy, Data Analytics 심화 과목",
+        skill: "케이스 인터뷰, market research, slide writing 준비",
+        activity: "전략/운영/컨설팅 인턴십 지원"
+      },
+      {
+        title: "정규직 지원 및 커리어 방향 정리",
+        study: "졸업 요건 및 캡스톤 마무리",
+        skill: "리더십 스토리, 프로젝트 성과 정리",
+        activity: "전략/management 선배 커피챗"
+      }
+    ),
+
+    consulting: makeRoadmap("Consulting",
+      {
+        title: "문제 해결 사고 훈련",
+        study: "Statistics, Economics, Business Communication 수강",
+        skill: "케이스 인터뷰 프레임워크 맛보기",
+        activity: "Consulting 세션 및 케이스 워크숍 참여"
+      },
+      {
+        title: "케이스 스터디 시작",
+        study: "Strategy, Analytics, Operations 관련 과목",
+        skill: "케이스 스터디 주 1회 이상, mental math 연습",
+        activity: "KOJOBS 프로젝트 리드 경험 쌓기"
+      },
+      {
+        title: "컨설팅 인턴십 준비",
+        study: "심화 전략/분석 과목 및 부전공 이수",
+        skill: "MBB/Big 4 케이스, fit interview 집중 대비",
+        activity: "펌별 커피챗 및 인턴십 지원"
+      },
+      {
+        title: "Full-time 컨설팅 지원",
+        study: "졸업 요건 및 프로젝트 마무리",
+        skill: "최종 라운드 케이스/피트 인터뷰 준비",
+        activity: "Return Offer 확보 및 동문 네트워크 유지"
+      }
+    ),
+
+    mechanical: makeRoadmap("Mechanical Engineering",
+      {
+        title: "공학 기초 다지기",
+        study: "Calculus, Physics, Statics 등 기초 과목 수강",
+        skill: "SolidWorks/CAD 기초, MATLAB 기초 익히기",
+        activity: "Engineering 세션 및 설계 동아리 탐색"
+      },
+      {
+        title: "설계 역량 강화",
+        study: "Thermodynamics, Dynamics, Mechanics 수강",
+        skill: "CAD project, MATLAB analysis, technical documentation 연습",
+        activity: "학부 연구실 또는 설계 프로젝트팀 참여"
+      },
+      {
+        title: "엔지니어링 인턴십",
+        study: "Manufacturing, Controls, Fluid Mechanics 심화 과목",
+        skill: "기술 면접, 포트폴리오, 설계 문제 대비",
+        activity: "제조/설계 기업 인턴십 지원"
+      },
+      {
+        title: "캡스톤 및 정규직 전환",
+        study: "캡스톤 디자인 프로젝트 및 졸업 요건 마무리",
+        skill: "포트폴리오 정리, 오퍼 비교, 기술 면접 최종 준비",
+        activity: "엔지니어링 선배 커피챗 및 full-time 지원"
+      }
+    ),
+
+    electrical: makeRoadmap("Electrical Engineering",
+      {
+        title: "회로와 코딩 기초",
+        study: "Circuits, Physics, Programming 기초 수강",
+        skill: "C/Python, circuit simulation 기본 익히기",
+        activity: "ECE 관련 학회 및 KOJOBS 세션 탐색"
+      },
+      {
+        title: "세부 분야 탐색",
+        study: "Signals, Digital Logic, Electronics 수강",
+        skill: "하드웨어/신호처리/전력 중 관심 분야 프로젝트 진행",
+        activity: "학부 연구실 또는 하드웨어 동아리 참여"
+      },
+      {
+        title: "하드웨어/반도체 인턴십",
+        study: "Embedded Systems, VLSI, Control 등 심화 과목",
+        skill: "기술 면접, lab/project 설명, resume 준비",
+        activity: "테크/반도체 기업 인포세션 참여"
+      },
+      {
+        title: "대학원 or 취업 결정",
+        study: "캡스톤 프로젝트 및 졸업 요건 마무리",
+        skill: "대학원 SOP 또는 full-time 면접 준비",
+        activity: "ECE 선배 커피챗으로 진로 상담"
+      }
+    ),
+
+    computereng: makeRoadmap("Computer Engineering",
+      {
+        title: "CS + ECE 기초",
+        study: "Programming, Digital Logic, Circuits 기초 수강",
+        skill: "C/C++, Python, Git 기초 익히기",
+        activity: "CS/ECE 학회 및 KOJOBS Tech 세션 참여"
+      },
+      {
+        title: "시스템과 하드웨어 이해",
+        study: "Computer Architecture, Data Structures, Systems 수강",
+        skill: "Embedded project, GitHub portfolio 만들기",
+        activity: "하드웨어/소프트웨어 프로젝트팀 참여"
+      },
+      {
+        title: "SWE / Embedded 인턴십",
+        study: "Operating Systems, Embedded Systems, Networks 수강",
+        skill: "코딩테스트 + 시스템/임베디드 기술 면접 대비",
+        activity: "테크 기업 리크루팅 및 리퍼럴 요청"
+      },
+      {
+        title: "테크 정규직 지원",
+        study: "캡스톤 및 졸업 요건 마무리",
+        skill: "프로젝트 설명, 기술 면접, 오퍼 비교 준비",
+        activity: "컴퓨터 엔지니어링 선배 커피챗"
+      }
+    ),
+
+    industrial: makeRoadmap("Industrial Engineering",
+      {
+        title: "시스템과 데이터 기초",
+        study: "Statistics, Optimization, Intro IE 과목 수강",
+        skill: "Excel, Python, basic process analysis 익히기",
+        activity: "IE/Operations 관련 세션 참여"
+      },
+      {
+        title: "최적화와 분석 역량 강화",
+        study: "Operations Research, Simulation, Data Analytics 수강",
+        skill: "Python, SQL, simulation tool 프로젝트 진행",
+        activity: "케이스 컴피티션 또는 개선 프로젝트 참여"
+      },
+      {
+        title: "Operations / Analytics 인턴십",
+        study: "Supply Chain, Human Factors, Analytics 심화 과목",
+        skill: "프로세스 개선 사례, dashboard, case interview 준비",
+        activity: "컨설팅/운영/분석 인턴십 지원"
+      },
+      {
+        title: "정규직 전환",
+        study: "캡스톤 프로젝트 및 졸업 요건 마무리",
+        skill: "프로젝트 성과 수치화 및 면접 답변 정리",
+        activity: "IE 선배 커피챗 및 full-time 지원"
+      }
+    ),
+
+    civil: makeRoadmap("Civil Engineering",
+      {
+        title: "토목공학 기초",
+        study: "Statics, Calculus, Physics, Intro Civil 수강",
+        skill: "AutoCAD/Revit 기초, technical drawing 익히기",
+        activity: "Civil engineering club 및 KOJOBS 세션 참여"
+      },
+      {
+        title: "구조/환경/교통 분야 탐색",
+        study: "Structural Analysis, Materials, Hydrology 등 수강",
+        skill: "CAD/BIM project, field report 작성 연습",
+        activity: "학부 연구실 또는 설계 프로젝트 참여"
+      },
+      {
+        title: "Civil 인턴십 준비",
+        study: "Geotechnical, Transportation, Environmental 심화 과목",
+        skill: "FE exam 검토, 기술 면접, 포트폴리오 준비",
+        activity: "건설/컨설팅 기업 인턴십 지원"
+      },
+      {
+        title: "FE / 정규직 준비",
+        study: "캡스톤 및 졸업 요건 마무리",
+        skill: "FE 시험 일정 확인, full-time 면접 준비",
+        activity: "토목 선배 커피챗 및 오퍼 비교"
+      }
+    ),
+
+    aerospace: makeRoadmap("Aerospace Engineering",
+      {
+        title: "항공우주 기초",
+        study: "Calculus, Physics, Intro Aerospace 수강",
+        skill: "MATLAB/Python, CAD 기초 익히기",
+        activity: "Aerospace club, design team 탐색"
+      },
+      {
+        title: "비행역학과 설계 경험",
+        study: "Aerodynamics, Dynamics, Structures 수강",
+        skill: "Simulation, CAD, technical report 프로젝트 진행",
+        activity: "항공우주 설계팀 또는 연구실 참여"
+      },
+      {
+        title: "Aerospace 인턴십",
+        study: "Propulsion, Flight Mechanics, Controls 심화 과목",
+        skill: "기술 면접, 프로젝트 포트폴리오, security clearance 정보 확인",
+        activity: "항공/방산/제조 기업 인턴십 지원"
+      },
+      {
+        title: "캡스톤 및 정규직 지원",
+        study: "캡스톤 프로젝트와 졸업 요건 마무리",
+        skill: "technical portfolio 정리, full-time 면접 준비",
+        activity: "Aerospace 선배 커피챗 및 오퍼 검토"
+      }
+    ),
+
+    chemical: makeRoadmap("Chemical Engineering",
+      {
+        title: "화공 기초 이해",
+        study: "General Chemistry, Physics, Calculus 수강",
+        skill: "Excel, basic lab skill, 안전교육 이해",
+        activity: "ChemE 학회 및 KOJOBS Engineering 세션 참여"
+      },
+      {
+        title: "공정 및 실험 역량 강화",
+        study: "Thermodynamics, Mass & Energy Balances 수강",
+        skill: "Aspen/Excel, lab notebook, data analysis 연습",
+        activity: "학부 연구실 또는 공정 관련 프로젝트 참여"
+      },
+      {
+        title: "공정/R&D 인턴십",
+        study: "Reaction Engineering, Process Control 심화 과목",
+        skill: "기술 면접, 실험 경험 설명, resume 준비",
+        activity: "제약/반도체/에너지 기업 인턴십 지원"
+      },
+      {
+        title: "정규직 전환 준비",
+        study: "캡스톤 디자인 프로젝트 마무리",
+        skill: "PE/FE 자격 요건 검토, 오퍼 비교",
+        activity: "화공 선배 커피챗 및 full-time 지원"
+      }
+    ),
+
+    materials: makeRoadmap("Materials Science",
+      {
+        title: "재료 기초 다지기",
+        study: "Chemistry, Physics, Intro MSE 수강",
+        skill: "lab safety, microscopy, materials terminology 익히기",
+        activity: "MSE 연구실 및 KOJOBS Engineering 세션 탐색"
+      },
+      {
+        title: "재료 분석 경험 쌓기",
+        study: "Structure of Materials, Thermodynamics, Characterization 수강",
+        skill: "SEM/XRD 등 분석 툴 개념 학습, lab report 작성",
+        activity: "학부 연구실 또는 재료 프로젝트 참여"
+      },
+      {
+        title: "R&D / Manufacturing 인턴십",
+        study: "Electronic Materials, Polymers, Biomaterials 등 심화 과목",
+        skill: "연구 경험, technical poster, resume 정리",
+        activity: "반도체/배터리/소재 기업 인턴십 지원"
+      },
+      {
+        title: "대학원 or 산업체 진출",
+        study: "캡스톤 및 졸업 요건 마무리",
+        skill: "SOP 또는 full-time 면접 준비",
+        activity: "MSE 선배 커피챗 및 진로 상담"
+      }
+    ),
+
+    cs: makeRoadmap("Computer Science",
+      {
+        title: "프로그래밍 기초",
+        study: "Intro Programming, Discrete Math 기초 수강",
+        skill: "Python/Java/C++, Git, basic algorithm 익히기",
+        activity: "CS 학회 및 KOJOBS Tech 세션 참여"
+      },
+      {
+        title: "자료구조와 프로젝트",
+        study: "Data Structures, Algorithms, Systems Programming 수강",
+        skill: "LeetCode, GitHub project, web/app project 진행",
+        activity: "해커톤 또는 팀 프로젝트 참여"
+      },
+      {
+        title: "SWE 인턴십 준비",
+        study: "OS, Databases, AI/Systems 등 관심 분야 심화 과목",
+        skill: "코딩테스트, technical interview, project storytelling 준비",
+        activity: "테크 기업 리크루팅 및 리퍼럴 요청"
+      },
+      {
+        title: "정규직 SWE 지원",
+        study: "캡스톤 및 졸업 요건 마무리",
+        skill: "온사이트 면접, 시스템 디자인 기초, 오퍼 비교",
+        activity: "SWE 선배 커피챗 및 full-time 지원"
+      }
+    ),
+
+    software: makeRoadmap("Software Engineering",
+      {
+        title: "개발 기초",
+        study: "Programming, Data Structures 기초 과목 수강",
+        skill: "Git, HTML/CSS/JS 또는 Python project 시작",
+        activity: "KOJOBS Tech 세션 및 해커톤 탐색"
+      },
+      {
+        title: "프로젝트 포트폴리오",
+        study: "Algorithms, Web/App Development, Databases 수강",
+        skill: "Full-stack project, GitHub README, deployment 경험",
+        activity: "팀 프로젝트 또는 오픈소스 contribution 시도"
+      },
+      {
+        title: "SWE 인턴십",
+        study: "Systems, Cloud, AI 등 관심 분야 심화 과목",
+        skill: "코딩테스트, technical interview, resume project 정리",
+        activity: "테크 기업 인턴십 지원 및 리퍼럴 요청"
+      },
+      {
+        title: "정규직 전환",
+        study: "캡스톤 프로젝트 및 졸업 요건 마무리",
+        skill: "온사이트 면접, 오퍼 협상, 팀 선택 기준 정리",
+        activity: "SWE 선배 커피챗 및 full-time 지원"
+      }
+    ),
+
+    datascience: makeRoadmap("Data Science",
+      {
+        title: "통계/코딩 기초",
+        study: "Statistics, Intro Programming, Linear Algebra 수강",
+        skill: "Python, pandas, numpy, basic visualization 학습",
+        activity: "데이터 관련 세션 및 학회 탐색"
+      },
+      {
+        title: "분석 프로젝트",
+        study: "Machine Learning, Databases, Data Visualization 수강",
+        skill: "SQL, Tableau, Python project, Kaggle 시작",
+        activity: "데이터 프로젝트 포트폴리오 구축"
+      },
+      {
+        title: "Data 인턴십",
+        study: "Deep Learning, Big Data, Applied Statistics 심화 과목",
+        skill: "SQL test, case study, dashboard storytelling 준비",
+        activity: "Data Analyst/Scientist 인턴십 지원"
+      },
+      {
+        title: "데이터 직무 정규직 지원",
+        study: "캡스톤 및 졸업 요건 마무리",
+        skill: "포트폴리오, 모델링 프로젝트, 면접 답변 정리",
+        activity: "데이터 직무 선배 커피챗"
+      }
+    ),
+
+    statistics: makeRoadmap("Statistics",
+      {
+        title: "통계 기초 다지기",
+        study: "Calculus, Intro Statistics, Probability 기초 수강",
+        skill: "R/Python 기초, 데이터 시각화 익히기",
+        activity: "Data/Statistics 세션 참여"
+      },
+      {
+        title: "모델링 역량 강화",
+        study: "Regression, Probability, Statistical Computing 수강",
+        skill: "R, Python, SQL project 진행",
+        activity: "데이터 분석 프로젝트 또는 research 참여"
+      },
+      {
+        title: "Analytics / Research 인턴십",
+        study: "Machine Learning, Time Series, Experimental Design 심화",
+        skill: "statistical case study, model explanation, SQL 준비",
+        activity: "Analytics/Research 인턴십 지원"
+      },
+      {
+        title: "데이터/통계 직무 지원",
+        study: "캡스톤 또는 thesis 프로젝트 마무리",
+        skill: "모델링 포트폴리오 및 면접 준비",
+        activity: "통계 전공 선배 커피챗"
+      }
+    ),
+
+    information: makeRoadmap("Information Sciences",
+      {
+        title: "정보와 사용자 이해",
+        study: "Information Science, Programming, Data 기초 수강",
+        skill: "UX research, basic coding, data organization 익히기",
+        activity: "UX/Data/PM 관련 세션 참여"
+      },
+      {
+        title: "정보 시스템 프로젝트",
+        study: "Databases, HCI, Information Organization 수강",
+        skill: "UX research, SQL, prototype, dashboard 프로젝트",
+        activity: "팀 프로젝트 또는 campus tech project 참여"
+      },
+      {
+        title: "UX / Data / PM 인턴십",
+        study: "HCI, Data Analytics, Product 관련 심화 과목",
+        skill: "포트폴리오, case interview, product sense 준비",
+        activity: "UX/PM/Data 인턴십 지원"
+      },
+      {
+        title: "Tech 직무 정규직 지원",
+        study: "캡스톤 및 졸업 요건 마무리",
+        skill: "portfolio polish, behavioral interview, 오퍼 비교",
+        activity: "Information Science 선배 커피챗"
+      }
+    ),
+
+    math: makeRoadmap("Math / Applied Math",
+      {
+        title: "수학 기초 다지기",
+        study: "Calculus, Linear Algebra, Proof-based math 수강",
+        skill: "Python/R, mathematical modeling 기초 익히기",
+        activity: "Data/Finance/Research 관련 세션 탐색"
+      },
+      {
+        title: "응용 분야 탐색",
+        study: "Probability, Statistics, Optimization 수강",
+        skill: "coding project, quantitative problem solving 연습",
+        activity: "리서치 또는 데이터 프로젝트 참여"
+      },
+      {
+        title: "Quant / Data / Research 인턴십",
+        study: "Numerical Methods, ML, Stochastic Processes 등 심화",
+        skill: "coding interview, math puzzle, modeling portfolio 준비",
+        activity: "관련 분야 인턴십 지원 및 커피챗"
+      },
+      {
+        title: "진로 방향 확정",
+        study: "캡스톤/리서치/졸업 요건 마무리",
+        skill: "대학원/취업 서류 준비 및 면접 대비",
+        activity: "수학 전공 선배 커피챗"
+      }
+    ),
+
+    csecon: makeRoadmap("CS + Economics",
+      {
+        title: "코딩과 경제 기초",
+        study: "Intro CS, Microeconomics, Calculus 수강",
+        skill: "Python, Excel, economic data reading 익히기",
+        activity: "Tech/Finance/Analytics 세션 탐색"
+      },
+      {
+        title: "데이터와 시장 분석",
+        study: "Algorithms, Econometrics, Statistics 수강",
+        skill: "SQL, Python, data analysis project 진행",
+        activity: "데이터/금융 프로젝트 또는 동아리 참여"
+      },
+      {
+        title: "Tech/Finance 인턴십",
+        study: "Machine Learning, Corporate Finance, Game Theory 등 선택",
+        skill: "coding test 또는 finance technical interview 준비",
+        activity: "테크/금융권 인턴십 지원 및 커피챗"
+      },
+      {
+        title: "복합 커리어 정리",
+        study: "졸업 요건 및 캡스톤 마무리",
+        skill: "SWE/Data/Finance 중 지원 방향 최종 정리",
+        activity: "CS+Econ 선배 커피챗 및 full-time 지원"
+      }
+    ),
+
+    economics: makeRoadmap("Economics",
+      {
+        title: "경제학 기초",
+        study: "Microeconomics, Macroeconomics, Calculus 수강",
+        skill: "Excel, 경제 뉴스, basic data analysis 익히기",
+        activity: "Finance/Consulting/Econ 세션 참여"
+      },
+      {
+        title: "계량과 정책/금융 탐색",
+        study: "Econometrics, Statistics, Intermediate Econ 수강",
+        skill: "Stata/R/Python, research memo 작성",
+        activity: "리서치 프로젝트 또는 투자/컨설팅 동아리 참여"
+      },
+      {
+        title: "Finance/Consulting/Policy 인턴십",
+        study: "Game Theory, Industrial Organization, Public Policy 등 심화",
+        skill: "case interview, data analysis, writing sample 준비",
+        activity: "관련 인턴십 지원 및 선배 커피챗"
+      },
+      {
+        title: "진로 방향 최종 정리",
+        study: "졸업 요건 및 seminar 과목 마무리",
+        skill: "full-time 지원 서류와 면접 스토리 정리",
+        activity: "경제학 전공 선배 커피챗"
+      }
+    ),
+
+    psychology: makeRoadmap("Psychology",
+      {
+        title: "심리학 기초 이해",
+        study: "Intro Psychology, Statistics 기초 수강",
+        skill: "research reading, basic survey design 익히기",
+        activity: "Psychology lab, HR/UX 관련 세션 탐색"
+      },
+      {
+        title: "연구와 사람 이해",
+        study: "Research Methods, Cognitive/Social Psychology 수강",
+        skill: "SPSS/R, survey analysis, interview note 작성",
+        activity: "연구실 또는 HR/UX 프로젝트 참여"
+      },
+      {
+        title: "HR / UX / Research 인턴십",
+        study: "Industrial Psychology, Human Factors, Data 관련 과목",
+        skill: "research portfolio, behavioral interview 준비",
+        activity: "HR/UX/Research 인턴십 지원"
+      },
+      {
+        title: "진학 or 취업 준비",
+        study: "졸업 요건 및 research project 마무리",
+        skill: "대학원 SOP 또는 full-time 면접 준비",
+        activity: "심리학 전공 선배 커피챗"
+      }
+    ),
+
+    prelaw: makeRoadmap("Political Science / Pre-Law",
+      {
+        title: "정치/법 기초 탐색",
+        study: "Political Science, Writing, Philosophy 기초 과목",
+        skill: "논리적 글쓰기, briefing, public speaking 연습",
+        activity: "Pre-law society 또는 KOJOBS 법률 세션 참여"
+      },
+      {
+        title: "리서치와 글쓰기 강화",
+        study: "Constitutional Law, International Relations, Statistics 선택",
+        skill: "legal memo, policy memo, argument writing 연습",
+        activity: "법률/정책 관련 인턴십 또는 리서치 참여"
+      },
+      {
+        title: "LSAT / 인턴십 준비",
+        study: "법/정책 심화 과목 및 writing intensive 과목",
+        skill: "LSAT 준비, resume, writing sample 정리",
+        activity: "로펌/정책기관 인턴십 및 선배 커피챗"
+      },
+      {
+        title: "Law School or 취업 지원",
+        study: "졸업 요건 및 thesis/seminar 마무리",
+        skill: "Law school application 또는 policy/legal job 준비",
+        activity: "법률 분야 동문 멘토링"
+      }
+    ),
+
+    premed: makeRoadmap("Pre-Med / Biology",
+      {
+        title: "Pre-Med 기초 과목",
+        study: "General Biology, General Chemistry, Calculus 수강",
+        skill: "GPA 관리, lab safety, study routine 만들기",
+        activity: "병원 봉사, Pre-med club, KOJOBS 멘토링 탐색"
+      },
+      {
+        title: "과학 심화와 임상 경험",
+        study: "Organic Chemistry, Physics, Genetics 등 수강",
+        skill: "MCAT 과목 범위 확인, lab/clinical note 습관",
+        activity: "Research lab, shadowing, volunteering 시작"
+      },
+      {
+        title: "MCAT / Research / Clinical 경험",
+        study: "Biochemistry, Physiology, advanced Biology 수강",
+        skill: "MCAT 준비, personal statement 소재 정리",
+        activity: "임상 봉사, 연구 포스터, medical 관련 커피챗"
+      },
+      {
+        title: "의대 지원 or Gap Year 준비",
+        study: "졸업 요건 및 science GPA 점검",
+        skill: "AMCAS, 추천서, 인터뷰 준비",
+        activity: "Pre-med 선배 멘토링 및 application 준비"
+      }
+    ),
+
+    actuarial: makeRoadmap("Actuarial Science",
+      {
+        title: "수학/통계 기초",
+        study: "Calculus, Probability, Statistics 기초 수강",
+        skill: "Excel, R/Python, actuarial exam 정보 확인",
+        activity: "Actuarial club 및 보험/금융 세션 참여"
+      },
+      {
+        title: "시험과 모델링 시작",
+        study: "Probability, Financial Mathematics, Regression 수강",
+        skill: "Exam P/FM 준비, Excel modeling 연습",
+        activity: "보험사/리스크 관련 커피챗"
+      },
+      {
+        title: "Actuarial 인턴십",
+        study: "Actuarial Models, Risk Management, Time Series 수강",
+        skill: "Exam pass 기록, technical interview, modeling project 정리",
+        activity: "보험/컨설팅/리스크 인턴십 지원"
+      },
+      {
+        title: "정규직 및 시험 지속",
+        study: "졸업 요건 및 심화 통계 과목 마무리",
+        skill: "다음 actuarial exam 계획, 오퍼 비교",
+        activity: "Actuarial 선배 커피챗 및 full-time 지원"
+      }
+    ),
+
+    communication: makeRoadmap("Communication / Advertising",
+      {
+        title: "커뮤니케이션 기초",
+        study: "Communication, Media, Advertising 기초 수강",
+        skill: "writing, storytelling, Canva/Adobe 기초 익히기",
+        activity: "KOJOBS PR/콘텐츠 활동 참여"
+      },
+      {
+        title: "콘텐츠와 캠페인 경험",
+        study: "Advertising Strategy, Public Relations, Media Analytics 수강",
+        skill: "campaign planning, copywriting, social media analytics 연습",
+        activity: "이벤트 홍보, SNS 콘텐츠 프로젝트 참여"
+      },
+      {
+        title: "PR / Advertising 인턴십",
+        study: "Brand Communication, Strategic Communication 심화 과목",
+        skill: "portfolio, writing sample, campaign case study 준비",
+        activity: "에이전시/브랜드 인턴십 지원"
+      },
+      {
+        title: "커뮤니케이션 직무 지원",
+        study: "졸업 요건 및 portfolio project 마무리",
+        skill: "portfolio website, interview story, campaign 성과 정리",
+        activity: "PR/Advertising 선배 커피챗 및 full-time 지원"
+      }
+    )
+  };
+
+  const trackDisplayNames = {
+    all: "All",
+
+    accounting: "Accounting",
+    finance: "Finance",
+    marketing: "Marketing",
+    infosystems: "Information Systems",
+    supplychain: "Supply Chain / Operations",
+    businessanalytics: "Business Analytics",
+    management: "Management / Strategy",
+    consulting: "Consulting",
+
+    mechanical: "Mechanical Engineering",
+    electrical: "Electrical Engineering",
+    computereng: "Computer Engineering",
+    industrial: "Industrial Engineering",
+    civil: "Civil Engineering",
+    aerospace: "Aerospace Engineering",
+    chemical: "Chemical Engineering",
+    materials: "Materials Science",
+
+    cs: "Computer Science",
+    software: "Software Engineering",
+    datascience: "Data Science",
+    statistics: "Statistics",
+    information: "Information Sciences",
+    math: "Math / Applied Math",
+    csecon: "CS + Economics",
+
+    economics: "Economics",
+    psychology: "Psychology",
+    prelaw: "Political Science / Pre-Law",
+    premed: "Pre-Med / Biology",
+    actuarial: "Actuarial Science",
+    communication: "Communication / Advertising"
+  };
+
+  const yearLabels = ["1st Year", "2nd Year", "3rd Year", "4th Year"];
+
+  const roadmapGrid = document.getElementById("roadmapGrid");
+  const trackLabel = document.getElementById("trackLabel");
+
+  function renderRoadmap(track) {
+    const years = roadmapData[track] || roadmapData.all;
+    roadmapGrid.innerHTML = "";
+
+    years.forEach((yearData, index) => {
+      const card = document.createElement("div");
+      card.className = "year-card year-" + (index + 1);
+
+      const tasksHtml = yearData.tasks.map((task) => {
+        return (
+          '<div class="task-item">' +
+            '<span class="task-tag">' + task.type + '</span>' +
+            '<span class="task-text">' + task.text + '</span>' +
+          '</div>'
+        );
+      }).join("");
+
+      card.innerHTML =
+        '<span class="year-label">' + yearLabels[index] + '</span>' +
+        '<span class="year-toggle-icon">+</span>' +
+        '<div class="year-milestone">' + yearData.milestone + '</div>' +
+        '<div class="year-divider"></div>' +
+        '<div class="year-tasks">' + tasksHtml + '</div>';
+
+      card.addEventListener("click", function () {
+        card.classList.toggle("open");
+      });
+
+      roadmapGrid.appendChild(card);
+    });
+  }
+
+  function escapeAttr(str) {
+    return (str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+  }
+
+  /* ---- Filter tab logic ---- */
+
+  const filterTabs = document.getElementById("filterTabs");
+
+  filterTabs.addEventListener("click", function (e) {
+    const groupToggle = e.target.closest("[data-toggle-group]");
+    const trackBtn = e.target.closest("[data-track]");
+
+    if (groupToggle) {
+      const group = groupToggle.closest(".filter-group");
+      document.querySelectorAll(".filter-group.open").forEach((g) => {
+        if (g !== group) g.classList.remove("open");
+      });
+      group.classList.toggle("open");
+      return;
+    }
+
+    if (trackBtn) {
+      const track = trackBtn.getAttribute("data-track");
+
+      document.querySelectorAll(".filter-tab-btn").forEach((btn) => btn.classList.remove("active"));
+      document.querySelectorAll(".filter-dropdown-menu button").forEach((btn) => btn.classList.remove("active"));
+
+      if (track === "all") {
+        filterTabs.querySelector('[data-track="all"]').classList.add("active");
+      } else {
+        trackBtn.classList.add("active");
+        const parentMainBtn = trackBtn.closest(".filter-group").querySelector("[data-toggle-group]");
+        parentMainBtn.classList.add("active");
+      }
+
+      trackLabel.innerHTML = '현재 보고 있는 트랙: <span>' + trackDisplayNames[track] + '</span>';
+      renderRoadmap(track);
+
+      document.querySelectorAll(".filter-group.open").forEach((g) => g.classList.remove("open"));
+    }
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".filter-group")) {
+      document.querySelectorAll(".filter-group.open").forEach((g) => g.classList.remove("open"));
+    }
+  });
+
+  /* ---- Initial render ---- */
+  renderRoadmap("all");
+
+  /* ---- Fade up scroll animation ---- */
+  (function () {
+    const fadeEls = document.querySelectorAll(".fade-up");
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, { threshold: 0.1 });
+
+    fadeEls.forEach((el) => observer.observe(el));
+  })();
+</script>
+
+<script src="js/script.js"></script>
